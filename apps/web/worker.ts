@@ -24,20 +24,24 @@ export class SyncWorkflow extends WorkflowEntrypoint<Env, { job: JobName }> {
   }
 }
 
-const HOME = 'https://premierpredictz.app';
-
-/** www and the old workers.dev address forward pages to the real domain, so search engines see one site. */
-function forward(req: Request): Response | null {
+/**
+ * Once the site has its own domain (SITE_URL), www and the workers.dev address forward pages to it, so search engines
+ * see one site. While SITE_URL is itself the workers.dev address, nothing is forwarded.
+ */
+function forward(req: Request, siteUrl: string | undefined): Response | null {
+  if (!siteUrl) return null;
+  const home = new URL(siteUrl);
+  if (home.hostname.endsWith('.workers.dev')) return null;
   const url = new URL(req.url);
-  const www = url.hostname === 'www.premierpredictz.app';
+  const www = url.hostname === `www.${home.hostname}`;
   // Only pages: the API (the payment webhook posts to it) and file uploads answer on any address.
   const old = url.hostname.endsWith('.workers.dev') && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/uploads/');
   if (!(www || old) || (req.method !== 'GET' && req.method !== 'HEAD')) return null;
-  return Response.redirect(`${HOME}${url.pathname}${url.search}`, 301);
+  return Response.redirect(`${home.origin}${url.pathname}${url.search}`, 301);
 }
 
 export default {
-  fetch: (req: Request, ...rest: unknown[]) => forward(req) ?? site.fetch(req, ...rest),
+  fetch: (req: Request, env: Env, ...rest: unknown[]) => forward(req, (env as { SITE_URL?: string }).SITE_URL) ?? site.fetch(req, env, ...rest),
   async scheduled(_controller: unknown, env: Env) {
     setEnv(env);
     // Settling slips and notifications need only the database, so they run even when the football provider is down.

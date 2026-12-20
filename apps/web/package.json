@@ -20,7 +20,9 @@
     "odds:compare": "tsx scripts/odds-compare.ts",
     "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "cf:upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload"
+    "cf:upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:ship": "wrangler d1 migrations apply premierpredictz --remote && opennextjs-cloudflare deploy"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261208.1",
