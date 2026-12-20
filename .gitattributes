@@ -1,0 +1,5 @@
+# Scripts and container files run on Linux: keep Unix line endings even when checked out on Windows.
+*.sh text eol=lf
+deploy/Dockerfile* text eol=lf
+deploy/*.Dockerfile text eol=lf
+deploy/docker-compose.yml text eol=lf

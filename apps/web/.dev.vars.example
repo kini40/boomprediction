@@ -1,0 +1,17 @@
+# Copy to .dev.vars for local work. In production set the secrets with `npx wrangler secret put NAME`.
+NODE_ENV=development
+# Show password-reset codes in the API response instead of emailing them (never in production).
+DEV_EXPOSE_OTP=true
+# Required in production, at least 32 random characters.
+JWT_SECRET=
+# Football data (api-football.com). Without it there is no sync.
+API_FOOTBALL_KEY=
+# Optional: the AI assistant uses Claude when set, and rule-based answers otherwise.
+ANTHROPIC_API_KEY=
+AI_WEB_SEARCH=false
+# The address sign-in codes are sent from (a domain onboarded in Cloudflare Email Service).
+MAIL_FROM=
+# Paystack billing: the secret key and the two plan codes (PLN_...). All three, or no card payment is offered.
+PAYSTACK_SECRET_KEY=
+PAYSTACK_PLAN_MONTHLY=
+PAYSTACK_PLAN_YEARLY=

@@ -1,0 +1,16 @@
+{
+  // The Worker entry point is checked against Cloudflare's types only (they clash with the browser's).
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["es2023"],
+    "types": ["@cloudflare/workers-types", "node"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "isolatedModules": true
+  },
+  "include": ["worker.ts"]
+}

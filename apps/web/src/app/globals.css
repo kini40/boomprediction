@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: dark; }
+  body { @apply bg-dark-surface text-dark-on-surface font-body antialiased; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid #E10600; outline-offset: 2px; }
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal; font-style: normal; font-size: 24px;
+  display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+  box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  -webkit-font-smoothing: antialiased;
+}
+.icon-fill { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Rich article body (reader + editor) */
+.prose-premierpredictz { @apply font-body text-body-md text-dark-on-surface; }
+.prose-premierpredictz h2 { @apply font-headline text-headline-lg-mobile text-dark-on-surface mt-section mb-gutter-md; }
+.prose-premierpredictz h3 { @apply font-title text-title-md text-dark-on-surface mt-gutter-xl mb-gutter-sm; }
+.prose-premierpredictz p { @apply mb-gutter-lg text-dark-on-surface-variant; line-height: 24px; }
+.prose-premierpredictz strong { @apply text-dark-on-surface; }
+.prose-premierpredictz a { @apply text-dark-primary underline underline-offset-2; }
+.prose-premierpredictz blockquote { @apply my-gutter-xl border-l-4 border-dark-primary bg-dark-surface-container rounded-r-DEFAULT px-gutter-lg py-gutter-md text-dark-on-surface italic; }
+.prose-premierpredictz ul { @apply list-disc pl-6 mb-gutter-lg text-dark-on-surface-variant; }
+.prose-premierpredictz ol { @apply list-decimal pl-6 mb-gutter-lg text-dark-on-surface-variant; }
+.prose-premierpredictz li { @apply mb-gutter-xs; }
+.prose-premierpredictz figure { @apply my-gutter-xl; }
+.prose-premierpredictz img { @apply w-full rounded-lg border border-dark-outline; }
+.prose-premierpredictz figcaption { @apply mt-gutter-sm font-label text-label-sm text-dark-on-surface-variant; }

@@ -1,0 +1,19 @@
+{
+  "name": "premierpredictz",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Premier Predictz - AI sports predictions: website, REST API and background jobs on Cloudflare",
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev": "npm run dev -w @premierpredictz/web",
+    "db:migrate": "npm run db:migrate -w @premierpredictz/web --",
+    "seed": "npm run seed -w @premierpredictz/web --",
+    "sync": "npm run sync -w @premierpredictz/web --",
+    "test": "npm run test -w @premierpredictz/web --",
+    "typecheck": "npm run typecheck -w @premierpredictz/web",
+    "build": "npm run build -w @premierpredictz/web",
+    "deploy": "npm run cf:deploy -w @premierpredictz/web",
+    "secrets:push": "npm run secrets:push -w @premierpredictz/web --"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,28 @@
+node_modules/
+.next/
+.open-next/
+.wrangler/
+.dev.vars
+dist/
+.env
+.env.local
+# local data left over from the old PostgreSQL server
+apps/api/.data/
+apps/api/uploads/
+.data/
+*.tsbuildinfo
+design/
+stitch_ai_sports_betting_app.zip
+next-env.d.ts
+.dev-*.log
+apps/api/.dev-*.log
+apps/web/.dev-web.log
+# secrets: never commit any env file except the .example templates
+.env.*
+!.env.example
+*.env
+*.env.txt
+.sync-run.log
+
+# sample cover images written by the seed script
+apps/web/public/uploads/
