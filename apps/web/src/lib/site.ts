@@ -9,9 +9,9 @@ export const SITE = {
   name: 'Premier Predictz',
   /** Public address of the website, no trailing slash (used for canonical links, the sitemap and structured data). */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, ''),
-  tagline: 'Accurate Football Prediction Site',
+  tagline: 'Matchday Predictions Built on Data',
   description:
-    'Free football tips and predictions for today and tomorrow across the Premier League, La Liga, Serie A, Bundesliga and more, each with a confidence rating.',
+    'Free football tips and predictions for every matchday: Premier League, La Liga, Serie A, Champions League and more, each rated by our model.',
 } as const;
 
 /** Contact links appear in the footer only when they are set. */

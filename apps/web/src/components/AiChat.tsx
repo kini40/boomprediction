@@ -18,7 +18,7 @@ const DEFAULT_PROMPTS = [
   'Who is injured at Liverpool?', "Today's top picks", 'How accurate are the picks?',
 ];
 
-export function UpgradeStrip({ text = 'Talk To AI Â· Premium Feature' }: { text?: string }) {
+export function UpgradeStrip({ text = 'Talk To AI · Premium Feature' }: { text?: string }) {
   return (
     <div className="rounded-DEFAULT bg-dark-primary-container border border-dark-primary px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
       <div className="flex items-center gap-gutter-xs">
@@ -45,11 +45,11 @@ function SlipBox({ slip }: { slip: AiSlip }) {
             <Link href={`/matches/${l.matchId}`} className="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm hover:bg-dark-surface-container transition-colors">
               <span className="flex flex-col min-w-0">
                 <span className="font-label text-label-md text-dark-on-surface truncate">{l.home} vs {l.away}</span>
-                <span className="font-body text-body-sm text-dark-on-surface-variant truncate">{l.league} Â· {fmtDate(l.kickoffAt)} {fmtTime(l.kickoffAt)}</span>
+                <span className="font-body text-body-sm text-dark-on-surface-variant truncate">{l.league} · {fmtDate(l.kickoffAt)} {fmtTime(l.kickoffAt)}</span>
               </span>
               <span className="flex flex-col items-end shrink-0">
                 <span className="font-label text-label-md text-dark-primary">{l.label}</span>
-                <span className="font-label text-label-sm text-dark-on-surface-variant tabular-nums">@ {l.price.toFixed(2)} Â· {l.confidence}%</span>
+                <span className="font-label text-label-sm text-dark-on-surface-variant tabular-nums">@ {l.price.toFixed(2)} · {l.confidence}%</span>
               </span>
             </Link>
           </li>

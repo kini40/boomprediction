@@ -22,9 +22,9 @@ export function PasswordInput({ className = '', ...rest }: Omit<InputHTMLAttribu
   );
 }
 
-const BTN = 'inline-flex items-center justify-center gap-gutter-sm rounded-full font-label transition-colors duration-state-change ease-state-change disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary';
+const BTN = 'inline-flex items-center justify-center gap-gutter-sm rounded-DEFAULT font-label uppercase tracking-wide transition-colors duration-state-change ease-state-change disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary';
 const VARIANT = {
-  primary: 'bg-dark-primary text-dark-on-primary hover:bg-dark-secondary',
+  primary: 'bg-dark-primary text-dark-on-primary hover:bg-dark-secondary shadow-[0_4px_18px_-6px_rgba(225,6,0,0.7)]',
   secondary: 'bg-dark-surface-container-high text-dark-on-surface border border-dark-outline hover:border-dark-primary',
   ai: 'bg-ai-indigo text-on-ai-indigo hover:opacity-90',
   ghost: 'text-dark-on-surface-variant hover:text-dark-on-surface',
@@ -125,7 +125,7 @@ export function Switch({ label, on, onChange, disabled }: { label: string; on: b
   );
 }
 
-export function ProTag({ className = 'bg-dark-surface text-dark-primary' }: { className?: string }) {
+export function ProTag({ className = 'bg-white text-dark-primary font-bold' }: { className?: string }) {
   return <span className={`rounded-full px-1.5 py-0.5 font-label text-label-sm ${className}`}>PRO</span>;
 }
 

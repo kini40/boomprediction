@@ -20,10 +20,10 @@ export function MatchCard({ match: m, showLeague = true }: { match: Match; showL
   const status =
     m.status === 'live' ? { text: m.clock ?? 'Live', cls: 'text-dark-primary' }
     : m.status === 'ended' ? { text: m.clock ?? 'FT', cls: 'text-dark-success' }
-    : { text: m.clock ?? 'Upcoming', cls: 'text-dark-primary' }; // an upcoming game's clock only says it is postponed
+    : { text: m.clock ?? 'Upcoming', cls: 'text-dark-on-surface-variant' }; // an upcoming game's clock only says it is postponed
 
   return (
-    <article className="w-full h-full rounded-lg bg-dark-surface-container border border-dark-outline p-gutter-lg flex flex-col gap-gutter-md hover:border-dark-outline transition-colors">
+    <article className="sport-stripe w-full h-full rounded-lg bg-dark-surface-container border border-dark-outline p-gutter-lg flex flex-col gap-gutter-md hover:border-dark-outline transition-colors">
       <Link href={matchPath(m)} className="flex flex-col gap-gutter-md rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary" aria-label={`${m.home.name} vs ${m.away.name}, open match center`}>
         {showLeague && <header className="flex items-center justify-center gap-gutter-xs">
           <LeagueMark league={m.league} />

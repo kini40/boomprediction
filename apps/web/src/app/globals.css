@@ -4,7 +4,18 @@
 
 @layer base {
   html { color-scheme: dark; }
-  body { @apply bg-dark-surface text-dark-on-surface font-body antialiased; }
+  body {
+    @apply bg-dark-surface text-dark-on-surface font-body antialiased;
+    /* Stadium glow: a red floodlight from the top corner over faint diagonal pitch stripes. */
+    background-image:
+      radial-gradient(ellipse 80% 50% at 85% -10%, rgba(225, 6, 0, 0.16), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 0% 0%, rgba(225, 6, 0, 0.07), transparent 55%),
+      repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.012) 0 2px, transparent 2px 22px);
+    background-attachment: fixed;
+  }
+  /* Broadcast-style headings: condensed capitals, the biggest ones slanted forward. */
+  .font-display { text-transform: uppercase; font-style: italic; }
+  .font-headline { text-transform: uppercase; }
   .tabular { font-variant-numeric: tabular-nums; }
   :focus-visible { outline: 2px solid #E10600; outline-offset: 2px; }
 }
@@ -36,3 +47,10 @@
 .prose-premierpredictz figure { @apply my-gutter-xl; }
 .prose-premierpredictz img { @apply w-full rounded-lg border border-dark-outline; }
 .prose-premierpredictz figcaption { @apply mt-gutter-sm font-label text-label-sm text-dark-on-surface-variant; }
+
+/* A red speed stripe along the top edge of a card: add `sport-stripe` to any rounded card. */
+.sport-stripe { position: relative; overflow: hidden; }
+.sport-stripe::before {
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 3px;
+  background: linear-gradient(90deg, #E10600 0%, #E10600 55%, transparent 55%, transparent 58%, #E10600 58%, #E10600 66%, transparent 66%);
+}
