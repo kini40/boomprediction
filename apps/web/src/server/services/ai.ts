@@ -1,6 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { config } from '../env';
-import { aiClient, type TokensUsed } from './llm';
+import { aiClient, fallbackOptions, type TokensUsed } from './llm';
 import { listMatches, getMatch, type MatchDTO } from './matches';
 
 import { buildAccumulator, type BuildRequest, type LegNotes, type When } from './accumulatorBuilder';
@@ -253,8 +253,7 @@ export async function generateReply(opts: {
         res = await ai.beta.messages.create({
           model: config.AI_MODEL,
           max_tokens: 2500,
-          betas: ['server-side-fallback-2026-07-01'],
-          fallbacks: 'default',
+          ...fallbackOptions(config.AI_MODEL),
           output_config: { effort: 'low' },
           system: SYSTEM,
           tools,

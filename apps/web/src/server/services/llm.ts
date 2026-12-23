@@ -13,6 +13,13 @@ export const aiClient = (): Anthropic | null =>
 export interface TokensUsed { input: number; output: number }
 
 /**
+ * Server-side refusal fallback, for the models that offer it. Haiku has none, and the request is refused if it asks
+ * for one, so a Haiku refusal simply ends the answer (every caller already handles that).
+ */
+export const fallbackOptions = (model: string) =>
+  model.startsWith('claude-haiku') ? {} : { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const };
+
+/**
  * One question, one answer (no tools). With `schema` the answer is JSON of that shape. Null when there is no key, the
  * model declines, the answer is cut off or the request fails: every caller has a plain fallback.
  */
@@ -23,8 +30,7 @@ export async function complete(opts: { system: string; prompt: string; schema?: 
     const res = await ai.beta.messages.create({
       model: config.AI_MODEL,
       max_tokens: 4000,
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
+      ...fallbackOptions(config.AI_MODEL),
       output_config: { effort: 'low', ...(opts.schema ? { format: { type: 'json_schema' as const, schema: opts.schema } } : {}) },
       system: opts.system,
       messages: [{ role: 'user', content: opts.prompt }],

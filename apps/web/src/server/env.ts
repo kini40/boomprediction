@@ -49,7 +49,7 @@ const schema = z.object({
   MIN_TIP_CONFIDENCE: z.coerce.number().min(40).max(90).default(55),
   // "Top picks" on the home page need at least this calibrated confidence.
   TOP_PICK_MIN_CONFIDENCE: z.coerce.number().min(50).max(95).default(65),
-  AI_MODEL: z.string().default('claude-sonnet-5-5'),
+  AI_MODEL: z.string().default('claude-haiku-5-5'),
   // Lets the assistant search the web. Billed per search by Anthropic and must be enabled for your account.
   AI_WEB_SEARCH: bool.default(false),
   // Daily AI requests (chat, reports, scanner, accumulator, risk): per Pro member, and site-wide.
