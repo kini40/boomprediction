@@ -94,8 +94,8 @@ export function AppShell({ children, requireAuth = false, admin = false }: { chi
       <aside className="hidden lg:flex sticky top-0 h-screen w-64 shrink-0 bg-dark-surface-container-low border-r border-dark-outline p-gutter-xl flex-col justify-between">
         <div className="flex flex-col gap-gutter-xl min-h-0">
           <Link href="/" className="flex items-center gap-gutter-sm">
-            <LogoMark size={36} />
-            <Wordmark className="text-headline-lg" />
+            <LogoMark size={30} />
+            <Wordmark className="text-[22px] leading-none" />
           </Link>
           <nav aria-label="Desktop navigation" className="flex flex-col gap-gutter-xs overflow-y-auto min-h-0">
             {sidebar.map((n) => {

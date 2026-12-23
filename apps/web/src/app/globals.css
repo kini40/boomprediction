@@ -16,6 +16,8 @@
   /* Broadcast-style headings: condensed capitals, the biggest ones slanted forward. */
   .font-display { text-transform: uppercase; font-style: italic; }
   .font-headline { text-transform: uppercase; }
+  /* The logo's wordmark face: heavy, rounded, upright, never in capitals. */
+  .font-brand { font-family: 'Poppins', 'Barlow', sans-serif; font-weight: 800; letter-spacing: -0.035em; text-transform: none; font-style: normal; }
   .tabular { font-variant-numeric: tabular-nums; }
   :focus-visible { outline: 2px solid #E10600; outline-offset: 2px; }
 }
