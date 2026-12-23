@@ -1,11 +1,11 @@
-# Premier Predictz upgrade: audit and plan
+# BlastPredict upgrade: audit and plan
 
 Audit of the code on `main` (commit `93cac2f`) and the live database, 12 December 2026.
 
 ## What the app is today
 
 One Cloudflare Worker serves the Next.js site, the API (`apps/web/src/server`) and the background jobs (cron every
-2 minutes, Workflow `premierpredictz-sync`). Data is in D1, images in R2. Football data comes from API-Football.
+2 minutes, Workflow `blastpredict-sync`). Data is in D1, images in R2. Football data comes from API-Football.
 
 The prediction engine is a Dixon-Coles / Poisson goals model: team attack and defence ratings fitted on about 139,000
 results, turned into 13 markets and then calibrated per market on held-out matches. It is retrained nightly.

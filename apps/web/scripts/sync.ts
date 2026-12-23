@@ -6,16 +6,16 @@ import { databaseBytes, pruneOldData } from '../src/server/services/maintenance'
 
 /**
  * Pulls live football data from API-Football into the database.
- *   npm run sync -w @premierpredictz/web                  full refresh
- *   npm run sync -w @premierpredictz/web -- --purge-sample  also delete seeded sample football matches first
- *   npm run sync -w @premierpredictz/web -- --competitions=3,848  refresh only these curated competitions (provider ids)
- *   npm run sync -w @premierpredictz/web -- --train         download results history + re-run the backtest/calibration only
- *   npm run sync -w @premierpredictz/web -- --reanalyse     re-predict all upcoming matches with the current model
- *   npm run sync -w @premierpredictz/web -- --catch-up      fetch final scores for matches that should have finished and settle their tips
- *   npm run sync -w @premierpredictz/web -- --prune [--dry-run]   remove data past its retention window (also runs nightly)
- *   npm run sync -w @premierpredictz/web -- --retrain       learn from every finished result now and re-predict upcoming matches (also runs nightly)
- *   npm run sync -w @premierpredictz/web -- --insights      download form / recent games / head-to-head for every shown match
- *   npm run sync -w @premierpredictz/web -- --odds          refresh bookmaker odds for upcoming predicted matches only
+ *   npm run sync -w @blastpredict/web                  full refresh
+ *   npm run sync -w @blastpredict/web -- --purge-sample  also delete seeded sample football matches first
+ *   npm run sync -w @blastpredict/web -- --competitions=3,848  refresh only these curated competitions (provider ids)
+ *   npm run sync -w @blastpredict/web -- --train         download results history + re-run the backtest/calibration only
+ *   npm run sync -w @blastpredict/web -- --reanalyse     re-predict all upcoming matches with the current model
+ *   npm run sync -w @blastpredict/web -- --catch-up      fetch final scores for matches that should have finished and settle their tips
+ *   npm run sync -w @blastpredict/web -- --prune [--dry-run]   remove data past its retention window (also runs nightly)
+ *   npm run sync -w @blastpredict/web -- --retrain       learn from every finished result now and re-predict upcoming matches (also runs nightly)
+ *   npm run sync -w @blastpredict/web -- --insights      download form / recent games / head-to-head for every shown match
+ *   npm run sync -w @blastpredict/web -- --odds          refresh bookmaker odds for upcoming predicted matches only
  *
  * Add --remote to work on the database on Cloudflare instead of the local one.
  */

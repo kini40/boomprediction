@@ -1,4 +1,4 @@
--- Premier Predictz schema for Cloudflare D1 (SQLite).
+-- BlastPredict schema for Cloudflare D1 (SQLite).
 -- Instants are ISO-8601 UTC text with milliseconds ('2026-01-31T18:45:00.000Z'), so comparing text compares times.
 -- Booleans are 0/1 and structured values are JSON text.
 

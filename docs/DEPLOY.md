@@ -1,4 +1,4 @@
-# Deploying Premier Predictz
+# Deploying BlastPredict
 
 Everything runs on Cloudflare as one Worker:
 
@@ -27,9 +27,9 @@ Run the commands below from the repository folder, in this order. They use Power
 
 ```powershell
 cd apps/web
-npx wrangler d1 create premierpredictz        # copy the database_id it prints into wrangler.jsonc
-npx wrangler r2 bucket create premierpredictz-next-cache
-npx wrangler r2 bucket create premierpredictz-media
+npx wrangler d1 create blastpredict        # copy the database_id it prints into wrangler.jsonc
+npx wrangler r2 bucket create blastpredict-next-cache
+npx wrangler r2 bucket create blastpredict-media
 npm run db:migrate:remote                 # creates the tables
 ```
 
@@ -40,11 +40,11 @@ Otherwise the site starts empty and downloads months of history again, which use
 If your local database already holds your data:
 ```powershell
 npm run db:export
-npx wrangler d1 execute premierpredictz --remote --file .wrangler/data.sql
+npx wrangler d1 execute blastpredict --remote --file .wrangler/data.sql
 del .wrangler\data.sql                    # it contains email addresses and password hashes
 ```
 Uploaded images are not part of that. Copy each one with
-`npx wrangler r2 object put premierpredictz-media/uploads/<file name> --file <path> --content-type image/png --remote`.
+`npx wrangler r2 object put blastpredict-media/uploads/<file name> --file <path> --content-type image/png --remote`.
 
 If your data is still in the old PostgreSQL database and it is running, this copies data and images in one go
 (it **empties** the Cloudflare tables first, so never run it once people have signed up):
@@ -54,7 +54,7 @@ npm run db:from-postgres -- --remote
 
 Then remove the sample accounts (their passwords are printed in the README) and make your own admin:
 ```powershell
-npx wrangler d1 execute premierpredictz --remote --command "DELETE FROM users WHERE email LIKE '%@premierpredictz.test'"
+npx wrangler d1 execute blastpredict --remote --command "DELETE FROM users WHERE email LIKE '%@blastpredict.test'"
 $env:ADMIN_EMAIL = 'you@example.com'; $env:ADMIN_PASSWORD = 'a long unique passphrase'
 npm run admin:create -- --remote
 ```
@@ -88,10 +88,10 @@ Optional settings go in `vars` too: `SYNC_ENABLED`, `ODDS_SYNC_ENABLED`, `RETRAI
 ## 6. Check it
 
 - `https://yourdomain/health` answers `{"ok":true}`.
-- The first full sync starts within two minutes: *Workers & Pages → premierpredictz-web → Logs*, and *Workflows →
-  premierpredictz-sync*. The retrain loads the whole results history into memory and has to fit in a Worker's 128 MB; it did
+- The first full sync starts within two minutes: *Workers & Pages → blastpredict-web → Logs*, and *Workflows →
+  blastpredict-sync*. The retrain loads the whole results history into memory and has to fit in a Worker's 128 MB; it did
   with 139,000 results. To start a job by hand on Cloudflare:
-  `npx wrangler workflows trigger premierpredictz-sync '{\"job\":\"retrain\"}'` (or `full`).
+  `npx wrangler workflows trigger blastpredict-sync '{\"job\":\"retrain\"}'` (or `full`).
 - Once the site is live, set `SYNC_ENABLED=false` in your local `.dev.vars`, so two computers do not share your
   provider quota.
 
@@ -104,8 +104,8 @@ npm run db:migrate:remote; npm run cf:deploy        # ship a new version
 ```
 
 **Backups.** D1 keeps 30 days of history (*Time Travel*):
-`npx wrangler d1 time-travel restore premierpredictz --timestamp=<time>` rewinds the database. For a copy of your own, run
-`npx wrangler d1 export premierpredictz --remote --output backup.sql` now and then, and keep it private. Images in R2 are not
+`npx wrangler d1 time-travel restore blastpredict --timestamp=<time>` rewinds the database. For a copy of your own, run
+`npx wrangler d1 export blastpredict --remote --output backup.sql` now and then, and keep it private. Images in R2 are not
 covered by either.
 
 ## Before you apply to Google Ads (or AdSense)

@@ -34,19 +34,19 @@
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
 /* Rich article body (reader + editor) */
-.prose-premierpredictz { @apply font-body text-body-md text-dark-on-surface; }
-.prose-premierpredictz h2 { @apply font-headline text-headline-lg-mobile text-dark-on-surface mt-section mb-gutter-md; }
-.prose-premierpredictz h3 { @apply font-title text-title-md text-dark-on-surface mt-gutter-xl mb-gutter-sm; }
-.prose-premierpredictz p { @apply mb-gutter-lg text-dark-on-surface-variant; line-height: 24px; }
-.prose-premierpredictz strong { @apply text-dark-on-surface; }
-.prose-premierpredictz a { @apply text-dark-primary underline underline-offset-2; }
-.prose-premierpredictz blockquote { @apply my-gutter-xl border-l-4 border-dark-primary bg-dark-surface-container rounded-r-DEFAULT px-gutter-lg py-gutter-md text-dark-on-surface italic; }
-.prose-premierpredictz ul { @apply list-disc pl-6 mb-gutter-lg text-dark-on-surface-variant; }
-.prose-premierpredictz ol { @apply list-decimal pl-6 mb-gutter-lg text-dark-on-surface-variant; }
-.prose-premierpredictz li { @apply mb-gutter-xs; }
-.prose-premierpredictz figure { @apply my-gutter-xl; }
-.prose-premierpredictz img { @apply w-full rounded-lg border border-dark-outline; }
-.prose-premierpredictz figcaption { @apply mt-gutter-sm font-label text-label-sm text-dark-on-surface-variant; }
+.prose-blastpredict { @apply font-body text-body-md text-dark-on-surface; }
+.prose-blastpredict h2 { @apply font-headline text-headline-lg-mobile text-dark-on-surface mt-section mb-gutter-md; }
+.prose-blastpredict h3 { @apply font-title text-title-md text-dark-on-surface mt-gutter-xl mb-gutter-sm; }
+.prose-blastpredict p { @apply mb-gutter-lg text-dark-on-surface-variant; line-height: 24px; }
+.prose-blastpredict strong { @apply text-dark-on-surface; }
+.prose-blastpredict a { @apply text-dark-primary underline underline-offset-2; }
+.prose-blastpredict blockquote { @apply my-gutter-xl border-l-4 border-dark-primary bg-dark-surface-container rounded-r-DEFAULT px-gutter-lg py-gutter-md text-dark-on-surface italic; }
+.prose-blastpredict ul { @apply list-disc pl-6 mb-gutter-lg text-dark-on-surface-variant; }
+.prose-blastpredict ol { @apply list-decimal pl-6 mb-gutter-lg text-dark-on-surface-variant; }
+.prose-blastpredict li { @apply mb-gutter-xs; }
+.prose-blastpredict figure { @apply my-gutter-xl; }
+.prose-blastpredict img { @apply w-full rounded-lg border border-dark-outline; }
+.prose-blastpredict figcaption { @apply mt-gutter-sm font-label text-label-sm text-dark-on-surface-variant; }
 
 /* A red speed stripe along the top edge of a card: add `sport-stripe` to any rounded card. */
 .sport-stripe { position: relative; overflow: hidden; }

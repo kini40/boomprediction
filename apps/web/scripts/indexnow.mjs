@@ -2,7 +2,7 @@
 // Usage: node scripts/indexnow.mjs            sends every address in the live sitemap
 //        node scripts/indexnow.mjs <url> ...  sends only those addresses
 // The key file in public/ proves to the engines that the site's owner is the one asking.
-const HOST = 'premierpredictz.app';
+const HOST = 'blastpredict.com';
 const KEY = 'ccdb419abead6c94db73b42356ed9e87';
 
 let urls = process.argv.slice(2);

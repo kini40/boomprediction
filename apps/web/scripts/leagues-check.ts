@@ -1,7 +1,7 @@
 /**
  * Checks src/server/lib/publishedLeagues.ts against the provider: prints each listed competition as the provider names it, so a
  * wrong id or a mislabelled entry is easy to spot, plus the provider's own data-coverage flags (statistics, line-ups,
- * injuries, odds, predictions). Costs one request.   Usage: npm run leagues:check -w @premierpredictz/web [-- <season>]
+ * injuries, odds, predictions). Costs one request.   Usage: npm run leagues:check -w @blastpredict/web [-- <season>]
  */
 import { CUPS_AND_INTERNATIONAL, DOMESTIC_LEAGUES } from '../src/server/lib/publishedLeagues';
 import { fb, requestsRemaining } from '../src/server/lib/footballApi';

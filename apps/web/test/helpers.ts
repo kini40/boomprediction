@@ -93,7 +93,7 @@ export async function makeMatch(opts: {
 }
 
 export function multipart(filename: string, mime: string, data: Buffer) {
-  const boundary = '----premierpredictz' + Math.random().toString(16).slice(2);
+  const boundary = '----blastpredict' + Math.random().toString(16).slice(2);
   const body = Buffer.concat([
     Buffer.from(`--${boundary}\r\nContent-Disposition: form-data; name="file"; filename="${filename}"\r\nContent-Type: ${mime}\r\n\r\n`),
     data,

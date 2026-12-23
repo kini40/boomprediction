@@ -35,7 +35,7 @@ export const nl: Dict = {
       titles: ['Voetbal Voorspellingen Gratis met Statistieken', 'Voetbal Voorspellingen Gratis'],
       description: 'Gratis voetbal voorspellingen voor vandaag en morgen: Eredivisie, Premier League, Champions League en meer, met zekerheid en openbaar resultatenoverzicht.',
       intro: [
-        'Premier Predictz publiceert elke dag gratis voetbalvoorspellingen voor competities en bekers wereldwijd. Elke voorspelling noemt de markt die het model het meest waarschijnlijk vindt, zoals de uitslag 1X2, meer of minder doelpunten, beide teams scoren of dubbele kans, met een zekerheidsindicatie.',
+        'BlastPredict publiceert elke dag gratis voetbalvoorspellingen voor competities en bekers wereldwijd. Elke voorspelling noemt de markt die het model het meest waarschijnlijk vindt, zoals de uitslag 1X2, meer of minder doelpunten, beide teams scoren of dubbele kans, met een zekerheidsindicatie.',
         'We beloven geen winst: geen enkele voorspelling is een zekerheid. We laten zien hoe het model werkt en in het openbare overzicht ook waar het fout zat.',
       ],
     },
@@ -88,7 +88,7 @@ export const nl: Dict = {
     { h: 'Minder risico', p: 'Korte combinaties komen veel vaker uit dan lange en enkelvoudige weddenschappen nog vaker. Geen enkele voorspelling is gegarandeerd: zet alleen in wat je kunt missen. Vanaf 18 jaar.' },
   ],
   faq: [
-    { q: 'Zijn de voorspellingen van Premier Predictz gratis?', a: 'Ja. De voorspellingen van de dag, de vorm van teams, onderlinge duels en standen zijn gratis. Premier Predictz Pro is een optioneel abonnement met extra hulpmiddelen.' },
+    { q: 'Zijn de voorspellingen van BlastPredict gratis?', a: 'Ja. De voorspellingen van de dag, de vorm van teams, onderlinge duels en standen zijn gratis. BlastPredict Pro is een optioneel abonnement met extra hulpmiddelen.' },
     { q: 'Hoe worden de voetbalvoorspellingen berekend?', a: 'Een statistisch model meet de gemaakte en tegengekregen doelpunten van elk team in de eigen competitie, geeft recente wedstrijden meer gewicht en telt het thuisvoordeel mee. Met een Poisson-model en de Dixon-Coles-correctie volgt daaruit de kans op elke exacte uitslag en dus op elke markt.' },
     { q: 'Welke voorspelling is het zekerst?', a: 'Geen enkele voorspelling is zeker. Weddenschappen met een hogere kans, zoals meer dan 1,5 doelpunt of dubbele kans, komen vaker uit maar betalen minder. De getoonde zekerheid is de kans die het model aan de uitkomst geeft.' },
     { q: 'Wat betekent beide teams scoren?', a: 'Beide teams scoren (BTTS) wint als elk team minstens één doelpunt maakt, ongeacht de uitslag: 1-1, 2-1 en 3-2 winnen, 1-0 en 0-0 verliezen.' },

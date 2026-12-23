@@ -130,7 +130,7 @@ export function AiChat({ matchId, prompts = DEFAULT_PROMPTS, inline = false }: {
       <div className="flex flex-col gap-gutter-md" aria-live="polite">
         {msgs.length === 0 && pro && (
           <p className="font-body text-body-sm text-dark-on-surface-variant text-pretty">
-            {matchId ? 'Ask about this match: form, lineups, why the AI picked its tip.' : 'Research any team: form, squad, injuries, transfers, stats, head-to-head, league tables and Premier Predictz picks. Or ask for an accumulator: â€œgive me 5 oddsâ€, â€œpick 4 games for tomorrowâ€, â€œbuild a 20 odds slip for the weekendâ€. Answers come from live data and the Premier Predictz model.'}
+            {matchId ? 'Ask about this match: form, lineups, why the AI picked its tip.' : 'Research any team: form, squad, injuries, transfers, stats, head-to-head, league tables and BlastPredict picks. Or ask for an accumulator: â€œgive me 5 oddsâ€, â€œpick 4 games for tomorrowâ€, â€œbuild a 20 odds slip for the weekendâ€. Answers come from live data and the BlastPredict model.'}
           </p>
         )}
         {msgs.map((m) => m.role === 'user' ? (
@@ -152,7 +152,7 @@ export function AiChat({ matchId, prompts = DEFAULT_PROMPTS, inline = false }: {
 
       <form onSubmit={onSubmit} className={`${inline ? '' : 'sticky bottom-24 lg:bottom-gutter-lg'} flex items-center gap-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline pl-gutter-lg pr-gutter-xs py-1.5 focus-within:border-dark-primary`}>
         <input value={text} onChange={(e) => setText(e.target.value)} disabled={!pro || busy} maxLength={1000}
-          aria-label="Ask Premier Predictz AI about any match" placeholder={pro ? 'Ask about any team, match, or pick...' : 'Upgrade to Pro to chat with the AI'}
+          aria-label="Ask BlastPredict AI about any match" placeholder={pro ? 'Ask about any team, match, or pick...' : 'Upgrade to Pro to chat with the AI'}
           className="w-full bg-transparent border-none p-0 font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:ring-0 disabled:cursor-not-allowed" />
         <button type="submit" disabled={!pro || busy || !text.trim()} aria-label="Send question"
           className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-primary text-dark-on-primary shrink-0 hover:bg-dark-secondary disabled:opacity-50 transition-colors">

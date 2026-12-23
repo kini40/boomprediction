@@ -169,7 +169,7 @@ function MatchView({ id, seeded }: { id: string; seeded: boolean }) {
 
   return (
     <AppShell>
-      <PageHeader title="Premier Predictz" back="/" tag="p" />
+      <PageHeader title="BlastPredict" back="/" tag="p" />
       <main className="px-page-margin lg:px-gutter-xl flex flex-col gap-gutter-lg lg:max-w-4xl pb-gutter-xl">
         {error ? <ErrorBox message={(error as Error).message} onRetry={() => mutate()} /> : !m ? <Spinner /> : (
           <>

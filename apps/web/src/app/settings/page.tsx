@@ -57,7 +57,7 @@ export default function SettingsPage() {
   return (
     <AppShell requireAuth>
       <header className="px-page-margin lg:px-gutter-xl pt-gutter-xl pb-gutter-md flex items-center justify-center lg:justify-start">
-        <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface tracking-tight">Premier Predictz</h1>
+        <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface tracking-tight">BlastPredict</h1>
       </header>
       <main className="px-page-margin lg:px-gutter-xl lg:max-w-2xl flex flex-col gap-gutter-lg pb-gutter-xl">
         <h2 className="font-headline text-title-md text-dark-on-surface-variant">General Settings</h2>
@@ -79,9 +79,9 @@ export default function SettingsPage() {
           <Link href="/saved" className={ROW}><span className="font-body text-body-md text-dark-on-surface">Favourite teams, competitions and markets</span><Icon name="chevron_right" className="text-title-md text-dark-on-surface-variant" /></Link>
           <Link href="/plans" className={ROW}><span className="font-body text-body-md text-dark-on-surface">Manage subscription</span><Icon name="chevron_right" className="text-title-md text-dark-on-surface-variant" /></Link>
           {[
-            ['help', 'Help & Support', 'Questions about picks, plans or your account? Ask the AI Assistant (Pro) or contact the team that operates this Premier Predictz deployment.'],
-            ['privacy', 'Privacy Policy', 'Premier Predictz stores the name and email you register with, your subscription status, the questions you ask the AI, and what you save or follow: matches, slips, reports, searches and recently viewed matches. Delete all data below removes your account and all of it.'],
-            ['terms', 'Terms & Conditions', 'Premier Predictz provides analytical sports predictions for information only. Picks are suggestions, never guarantees, and nothing here is financial advice.'],
+            ['help', 'Help & Support', 'Questions about picks, plans or your account? Ask the AI Assistant (Pro) or contact the team that operates this BlastPredict deployment.'],
+            ['privacy', 'Privacy Policy', 'BlastPredict stores the name and email you register with, your subscription status, the questions you ask the AI, and what you save or follow: matches, slips, reports, searches and recently viewed matches. Delete all data below removes your account and all of it.'],
+            ['terms', 'Terms & Conditions', 'BlastPredict provides analytical sports predictions for information only. Picks are suggestions, never guarantees, and nothing here is financial advice.'],
           ].map(([id, label, text]) => (
             <div key={id}>
               <button type="button" aria-expanded={open === id} onClick={() => toggle(id)} className={ROW}>

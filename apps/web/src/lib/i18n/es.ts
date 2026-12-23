@@ -35,7 +35,7 @@ export const es: Dict = {
       titles: ['Pronósticos de Fútbol Gratis con Estadísticas', 'Pronósticos de Fútbol Gratis'],
       description: 'Pronósticos de fútbol gratis para hoy y mañana: LaLiga, Premier League, Champions League y más, con índice de confianza e historial público de resultados.',
       intro: [
-        'Premier Predictz publica cada día pronósticos de fútbol gratuitos para ligas y copas de todo el mundo. Cada pronóstico indica el mercado que el modelo considera más probable en el partido, como el resultado 1X2, más o menos goles, ambos equipos marcan o la doble oportunidad, con un índice de confianza.',
+        'BlastPredict publica cada día pronósticos de fútbol gratuitos para ligas y copas de todo el mundo. Cada pronóstico indica el mercado que el modelo considera más probable en el partido, como el resultado 1X2, más o menos goles, ambos equipos marcan o la doble oportunidad, con un índice de confianza.',
         'No prometemos ganancias: ningún pronóstico es una certeza. Enseñamos cómo trabaja el modelo y, en el historial público, también sus fallos.',
       ],
     },
@@ -88,7 +88,7 @@ export const es: Dict = {
     { h: 'Menos riesgo', p: 'Las combinadas cortas aciertan mucho más a menudo que las largas, y las apuestas simples todavía más. Ningún pronóstico está garantizado: juega solo lo que puedas perder. Solo para mayores de 18 años.' },
   ],
   faq: [
-    { q: '¿Son gratis los pronósticos de Premier Predictz?', a: 'Sí. Los pronósticos del día, la forma de los equipos, los enfrentamientos directos y las clasificaciones son gratuitos. Premier Predictz Pro es una suscripción opcional con herramientas adicionales.' },
+    { q: '¿Son gratis los pronósticos de BlastPredict?', a: 'Sí. Los pronósticos del día, la forma de los equipos, los enfrentamientos directos y las clasificaciones son gratuitos. BlastPredict Pro es una suscripción opcional con herramientas adicionales.' },
     { q: '¿Cómo se calculan los pronósticos de fútbol?', a: 'Un modelo estadístico mide los goles marcados y encajados por cada equipo en su liga, da más peso a los partidos recientes y suma la ventaja de jugar en casa. Con un modelo de Poisson y la corrección de Dixon-Coles calcula la probabilidad de cada resultado exacto y, a partir de ahí, de cada mercado.' },
     { q: '¿Cuál es el pronóstico más seguro?', a: 'Ningún pronóstico es seguro. Las apuestas más probables, como más de 1,5 goles o la doble oportunidad, aciertan más a menudo pero pagan menos. La confianza que se muestra es la probabilidad que el modelo asigna al resultado.' },
     { q: '¿Qué significa «ambos equipos marcan»?', a: 'Ambos equipos marcan (BTTS) gana si cada equipo anota al menos un gol, sea cual sea el resultado: 1-1, 2-1 y 3-2 ganan; 1-0 y 0-0 pierden.' },

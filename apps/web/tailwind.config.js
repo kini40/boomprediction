@@ -1,4 +1,4 @@
-/** Premier Predictz theme: red on black, condensed sports type and sharper corners. */
+/** BlastPredict theme: red on black, condensed sports type and sharper corners. */
 const config = {
   darkMode: 'class',
   content: ['./src/**/*.{ts,tsx}'],

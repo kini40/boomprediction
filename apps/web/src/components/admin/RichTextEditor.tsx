@@ -103,7 +103,7 @@ export const RichTextEditor = forwardRef<EditorHandle, Props>(function RichTextE
         </div>
       )}
       <div ref={area} contentEditable suppressContentEditableWarning role="textbox" aria-multiline="true" aria-label="Article body" onInput={onDirty}
-        className="prose-premierpredictz min-h-64 max-h-[32rem] overflow-y-auto p-gutter-lg focus:outline-none" />
+        className="prose-blastpredict min-h-64 max-h-[32rem] overflow-y-auto p-gutter-lg focus:outline-none" />
     </div>
   );
 });

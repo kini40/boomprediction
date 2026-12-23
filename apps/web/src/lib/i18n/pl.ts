@@ -35,7 +35,7 @@ export const pl: Dict = {
       titles: ['Typy Bukmacherskie na Piłkę Nożną za Darmo', 'Typy Bukmacherskie za Darmo'],
       description: 'Darmowe typy bukmacherskie na dziś i na jutro: Ekstraklasa, Premier League, Liga Mistrzów i inne ligi, z oceną pewności i publiczną historią wyników.',
       intro: [
-        'Premier Predictz codziennie publikuje darmowe typy piłkarskie na ligi i puchary z całego świata. Każdy typ wskazuje rynek, który model uważa za najbardziej prawdopodobny w danym meczu, na przykład wynik 1X2, liczbę goli, obie drużyny strzelą lub podwójną szansę, oraz ocenę pewności w procentach.',
+        'BlastPredict codziennie publikuje darmowe typy piłkarskie na ligi i puchary z całego świata. Każdy typ wskazuje rynek, który model uważa za najbardziej prawdopodobny w danym meczu, na przykład wynik 1X2, liczbę goli, obie drużyny strzelą lub podwójną szansę, oraz ocenę pewności w procentach.',
         'Nie obiecujemy wygranych: żaden typ nie jest pewnikiem. Pokazujemy, jak działa model, a w publicznej historii także jego błędy.',
       ],
     },
@@ -88,7 +88,7 @@ export const pl: Dict = {
     { h: 'Mniejsze ryzyko', p: 'Krótkie kupony wygrywają znacznie częściej niż długie, a zakłady pojedyncze jeszcze częściej. Żaden typ nie jest gwarantowany: graj tylko za tyle, ile możesz stracić. Od 18 lat.' },
   ],
   faq: [
-    { q: 'Czy typy Premier Predictz są darmowe?', a: 'Tak. Codzienne typy, forma drużyn, wcześniejsze spotkania i tabele są darmowe. Premier Predictz Pro to dobrowolna subskrypcja z dodatkowymi narzędziami.' },
+    { q: 'Czy typy BlastPredict są darmowe?', a: 'Tak. Codzienne typy, forma drużyn, wcześniejsze spotkania i tabele są darmowe. BlastPredict Pro to dobrowolna subskrypcja z dodatkowymi narzędziami.' },
     { q: 'Jak liczone są typy piłkarskie?', a: 'Model statystyczny mierzy gole strzelone i stracone przez każdą drużynę w jej lidze, nadaje większą wagę świeżym meczom i dolicza przewagę własnego boiska. Za pomocą modelu Poissona i korekty Dixona-Colesa wylicza prawdopodobieństwo każdego dokładnego wyniku, a z niego każdego rynku.' },
     { q: 'Jaki typ jest najpewniejszy?', a: 'Żaden typ nie jest pewny. Zakłady o wyższym prawdopodobieństwie, takie jak powyżej 1,5 gola czy podwójna szansa, wygrywają częściej, ale płacą mniej. Pokazana pewność to prawdopodobieństwo, jakie model przypisuje wynikowi.' },
     { q: 'Co znaczy obie drużyny strzelą?', a: 'Obie drużyny strzelą (BTTS) wygrywa, gdy każdy zespół zdobędzie co najmniej jednego gola, niezależnie od wyniku: 1:1, 2:1 i 3:2 wygrywają, 1:0 i 0:0 przegrywają.' },

@@ -35,7 +35,7 @@ export const it: Dict = {
       titles: ['Pronostici Calcio Gratis con Statistiche', 'Pronostici Calcio Gratis'],
       description: 'Pronostici calcio gratis per oggi e domani: Serie A, Premier League, Champions League e altri campionati, con affidabilità e storico pubblico.',
       intro: [
-        'Premier Predictz pubblica ogni giorno pronostici calcio gratuiti per i campionati e le coppe di tutto il mondo. Ogni pronostico indica il mercato che il modello considera più probabile per quella partita, come esito finale 1X2, Under/Over, Gol/NoGol o doppia chance, e una percentuale di affidabilità.',
+        'BlastPredict pubblica ogni giorno pronostici calcio gratuiti per i campionati e le coppe di tutto il mondo. Ogni pronostico indica il mercato che il modello considera più probabile per quella partita, come esito finale 1X2, Under/Over, Gol/NoGol o doppia chance, e una percentuale di affidabilità.',
         'Non promettiamo vincite: nessun pronostico è una certezza. Mostriamo come lavora il modello e, nello storico pubblico, anche gli errori.',
       ],
     },
@@ -88,7 +88,7 @@ export const it: Dict = {
     { h: 'Meno rischio', p: 'Le multiple corte vincono molto più spesso di quelle lunghe e le singole più ancora. Nessun pronostico è garantito: gioca solo ciò che puoi permetterti di perdere. Vietato ai minori di 18 anni.' },
   ],
   faq: [
-    { q: 'I pronostici di Premier Predictz sono gratuiti?', a: 'Sì. I pronostici giornalieri, la forma delle squadre, gli scontri diretti e le classifiche si leggono gratis. Premier Predictz Pro è un abbonamento facoltativo con strumenti in più.' },
+    { q: 'I pronostici di BlastPredict sono gratuiti?', a: 'Sì. I pronostici giornalieri, la forma delle squadre, gli scontri diretti e le classifiche si leggono gratis. BlastPredict Pro è un abbonamento facoltativo con strumenti in più.' },
     { q: 'Come si calcolano i pronostici calcio?', a: 'Un modello statistico misura i gol segnati e subiti da ogni squadra nel proprio campionato, dà più peso alle partite recenti e aggiunge il fattore campo. Con un modello di Poisson e la correzione Dixon-Coles ricava la probabilità di ogni risultato esatto e, da lì, di ogni mercato.' },
     { q: 'Qual è il pronostico più sicuro?', a: 'Nessun pronostico è sicuro. Le giocate con probabilità più alta, come over 1.5 o la doppia chance, vincono più spesso ma pagano meno. L’affidabilità mostrata è la probabilità che il modello assegna all’esito.' },
     { q: 'Cosa significano Gol e No Gol?', a: 'Gol (GG) vince se entrambe le squadre segnano almeno una rete, qualunque sia il risultato: 1-1, 2-1 e 3-2 vincono, 1-0 e 0-0 perdono. No Gol (NG) vince quando almeno una squadra non segna.' },

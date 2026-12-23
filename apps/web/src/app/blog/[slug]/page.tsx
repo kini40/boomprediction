@@ -95,8 +95,8 @@ export default async function BlogArticlePage({ params }: Props) {
             <Icon name="arrow_back" className="text-title-md" />
           </Link>
           <div className="flex flex-col min-w-0">
-            <span className="font-label text-label-sm text-dark-on-surface-variant hidden lg:block">Premier Predictz Editorial</span>
-            <Link href="/blog" className="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface truncate">Premier Predictz Insights</Link>
+            <span className="font-label text-label-sm text-dark-on-surface-variant hidden lg:block">BlastPredict Editorial</span>
+            <Link href="/blog" className="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface truncate">BlastPredict Insights</Link>
           </div>
         </div>
         <BookmarkButton slug={p.slug} />
@@ -121,7 +121,7 @@ export default async function BlogArticlePage({ params }: Props) {
             <div className="flex flex-col"><span className="font-label text-label-md text-dark-on-surface">{p.author.name}</span><span className="font-body text-body-sm text-dark-on-surface-variant">{p.author.title}</span></div>
           </div>
           <Metrics items={p.metrics} />
-          <div className="prose-premierpredictz max-w-prose" dangerouslySetInnerHTML={{ __html: p.bodyHtml }} />
+          <div className="prose-blastpredict max-w-prose" dangerouslySetInnerHTML={{ __html: p.bodyHtml }} />
         </article>
 
         <div className="lg:col-span-4 flex flex-col gap-gutter-xl">

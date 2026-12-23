@@ -1,4 +1,4 @@
-# Premier Predictz
+# BlastPredict
 
 AI sports prediction web app built from the Stitch design export (`design/`), as a monorepo:
 
@@ -28,11 +28,11 @@ Demo accounts created by the seed (development only):
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | `admin@premierpredictz.test` | `AdminPass123!` |
-| Pro user | `wade@premierpredictz.test` | `ProUser123!` |
-| Free user | `elena@premierpredictz.test` | `FreeUser123!` |
+| Admin | `admin@blastpredict.test` | `AdminPass123!` |
+| Pro user | `wade@blastpredict.test` | `ProUser123!` |
+| Free user | `elena@blastpredict.test` | `FreeUser123!` |
 
-To make your own admin instead: set `ADMIN_EMAIL` and `ADMIN_PASSWORD`, then `npm run admin:create -w @premierpredictz/web`.
+To make your own admin instead: set `ADMIN_EMAIL` and `ADMIN_PASSWORD`, then `npm run admin:create -w @blastpredict/web`.
 Scripts work on the local database unless you add `-- --remote`.
 
 ## Live football data (API-Football)
@@ -61,13 +61,13 @@ accuracy card shows a dash until 10 live picks are verified. Treat the output as
 
 **Keeping results current.** The 2-minute tick follows live games, and also looks up any match that kicked off over 3 hours ago but is
 still not marked finished (in batches, at most every 30 minutes), so tips settle even after missed runs.
-`npm run sync -w @premierpredictz/web -- --catch-up` does the lookup on demand.
+`npm run sync -w @blastpredict/web -- --catch-up` does the lookup on demand.
 
 **Daily retraining.** Once a day, after `RETRAIN_HOUR_UTC` (default 03:00 UTC, when the day's late games are done), the model learns from every finished match: it downloads the new results (yesterday's and today's games),
 refits the backtest, the Dixon-Coles parameter and every market's calibration curve on all results, then predicts every match that has not
 started again with the new ratings. Tips of finished matches are never touched, so the published record stays honest. Each run is logged to
 `model_runs` and listed at `GET /api/v1/stats/model-runs` (new results, held-out matches, Brier score, the published 30-day accuracy at the
-time); `npm run sync -w @premierpredictz/web -- --retrain` runs it on demand. A team is rated within the competition of its latest 20 games *as of the
+time); `npm run sync -w @blastpredict/web -- --retrain` runs it on demand. A team is rated within the competition of its latest 20 games *as of the
 prediction date*, so promoted and relegated teams are compared with their new division (before, a relegated side was still rated in its old
 league). Rating settings (200-day half-life, prior of 8 games) were chosen with `npx tsx scripts/tune-ratings.ts`, which scores each setting on
 the last 45 days of finished matches.
@@ -79,7 +79,7 @@ after 800 days (at a 200-day half-life they count for about 6%) and any dated in
 nothing refreshed for 60 days, with the past results only they pointed at; and sign-in tokens and codes a week after they expire. The
 size stays roughly steady instead of growing for ever; every night's run records how much it removed and the database size
 (`prunedRows`, `databaseMB` at `GET /api/v1/stats/model-runs`), so growth is visible. See what would go with
-`npm run sync -w @premierpredictz/web -- --prune --dry-run`; `--prune` without `--dry-run` does it.
+`npm run sync -w @blastpredict/web -- --prune --dry-run`; `--prune` without `--dry-run` does it.
 
 **Match page.** Besides tips, line-ups and stats, a football match has **Form** (last 10 games: results, goals, over 1.5/2.5/3.5, both teams
 scored, clean sheets, rest days, home and away split), **H2H** (last 10 meetings: wins, draws, goals per match, both-teams-scored and over 2.5
@@ -89,7 +89,7 @@ built only from those numbers plus the tip and its odds. Everything is shown as 
 The 6-hourly refresh **prefetches** this for every shown match (the next 8 days and the last 2), soonest kickoff first, into `past_results`, so no
 page waits on the provider. A team's last games are downloaded again only after it has played, or after 3 days; a pairing's meetings after 14 days.
 The first run is large (about 3 requests per match) so it works in chunks of at most 1,800 requests and keeps 1,500 spare for the daily
-budget; later refreshes continue until everything is stored (`npm run sync -w @premierpredictz/web -- --insights` runs a chunk now). A match opened
+budget; later refreshes continue until everything is stored (`npm run sync -w @blastpredict/web -- --insights` runs a chunk now). A match opened
 before its turn is downloaded on the spot. **Line-ups** are polled every 8 minutes, from 100 minutes before kickoff until they appear (about an
 hour out), for the major competitions; **live stats and events** refresh on every 2-minute tick for those competitions, and for any other match
 while it is open.
@@ -98,8 +98,8 @@ while it is open.
 to score) for the predicted matches and stores them in `match_odds`: the best price on offer and who offers it, plus the bookmakers'
 consensus probability with their margin removed. They appear next to every tip and market (`odds` in the API: `price`, `bookmaker`, `implied`,
 `books`, `edge` = model minus bookmakers in points, `value` = expected profit per 100 at the best price). A refresh costs roughly 100-400
-provider requests; set `ODDS_SYNC_ENABLED=false` to turn it off, or run `npm run sync -w @premierpredictz/web -- --odds` for a one-off refresh.
-**The odds are information, not a recommendation.** `npm run odds:compare -w @premierpredictz/web` scores the model against the bookmakers on finished
+provider requests; set `ODDS_SYNC_ENABLED=false` to turn it off, or run `npm run sync -w @blastpredict/web -- --odds` for a one-off refresh.
+**The odds are information, not a recommendation.** `npm run odds:compare -w @blastpredict/web` scores the model against the bookmakers on finished
 matches (the provider keeps odds for about 7 days). On 1,556 matches from 5-10 Dec 2026 the bookmakers were more accurate than the model in
 every market (Brier 0.2113 vs 0.2195 over all markets), and the model's disagreements did not pay: where the model was 10+ points above the
 market, the outcome happened 38.8% of the time (market said 40.5%, model said 57.9%) and flat-staking lost 8.6%. Flat-staking every
@@ -111,10 +111,10 @@ the full refresh (every 6 h) and the nightly retrain as Workflows (`SYNC_ENABLED
 not run the cron, so locally you run jobs by hand:
 
 ```bash
-npm run sync -w @premierpredictz/web                    # full refresh now
-npm run sync -w @premierpredictz/web -- --purge-sample  # first time: also delete the seeded sample football matches
-npm run sync -w @premierpredictz/web -- --train         # download results history and re-run the backtest/calibration only
-npm run sync -w @premierpredictz/web -- --reanalyse     # re-predict every upcoming match with the current model
+npm run sync -w @blastpredict/web                    # full refresh now
+npm run sync -w @blastpredict/web -- --purge-sample  # first time: also delete the seeded sample football matches
+npm run sync -w @blastpredict/web -- --train         # download results history and re-run the backtest/calibration only
+npm run sync -w @blastpredict/web -- --reanalyse     # re-predict every upcoming match with the current model
 ```
 
 Admins can also start a full refresh on the deployed site with `POST /api/v1/admin/sync`. Basketball, tennis, baseball,
@@ -139,9 +139,9 @@ npm run build
 - **Pro gating is enforced by the API** (`403 PRO_REQUIRED` on `/ai/*`), evaluated from the database on every request, so grant/revoke applies immediately. The web UI only hides controls as a convenience.
 - **Roles are read from the database**, not the token: demoting an admin takes effect on their next request.
 - **No payment processor is connected.** "Start 3-Day Free Trial" grants Pro for 3 days without collecting anything; after it expires access ends. Admins can grant Pro manually (Admin → Users & Pro). Wire Stripe (or similar) to `subscriptions` before charging anyone.
-- **AI assistant**: with `ANTHROPIC_API_KEY` set it uses Claude (`AI_MODEL`, default `claude-sonnet-5-5`) with research tools (`apps/web/src/server/services/aiTools.ts`): team overview, form, season stats, squad, injuries, transfers, fixtures, head-to-head, league tables and scorers, the model's prediction for a match (every market, bookmaker prices), best picks by market or league, and the published track record. Each tool reads Premier Predictz' own data first; squad, injuries, transfers, stats and team profile come live from API-Football, cached for 1 to 24 hours and skipped when fewer than 400 daily requests remain, so chatting can never starve the sync. Tools are read-only and store nothing (the only growth is the chat history the app already kept). An answer uses at most 6 tool rounds and about 40 seconds, and the system prompt forbids stating anything the tools did not return. Set `AI_WEB_SEARCH=true` to also let it search the web (billed per search by Anthropic; must be enabled for your account). Without a key the assistant answers from stored picks with rules. Try it with `npx tsx scripts/ai-try.ts "Tell me about Arsenal"` in `apps/web`.
+- **AI assistant**: with `ANTHROPIC_API_KEY` set it uses Claude (`AI_MODEL`, default `claude-sonnet-5-5`) with research tools (`apps/web/src/server/services/aiTools.ts`): team overview, form, season stats, squad, injuries, transfers, fixtures, head-to-head, league tables and scorers, the model's prediction for a match (every market, bookmaker prices), best picks by market or league, and the published track record. Each tool reads BlastPredict' own data first; squad, injuries, transfers, stats and team profile come live from API-Football, cached for 1 to 24 hours and skipped when fewer than 400 daily requests remain, so chatting can never starve the sync. Tools are read-only and store nothing (the only growth is the chat history the app already kept). An answer uses at most 6 tool rounds and about 40 seconds, and the system prompt forbids stating anything the tools did not return. Set `AI_WEB_SEARCH=true` to also let it search the web (billed per search by Anthropic; must be enabled for your account). Without a key the assistant answers from stored picks with rules. Try it with `npx tsx scripts/ai-try.ts "Tell me about Arsenal"` in `apps/web`.
 - **Predictions** come from a Poisson model over team expected goals (football) and a rating model (other sports). Seed data is sample data, not a live feed — plug a real fixtures/results provider into the `matches` tables before launch. Tips settle Won/Lost automatically when an admin ends a match with a score; the 30-day accuracy shown is computed from those settled picks.
-- **Only well-covered competitions get predictions.** The list lives in `apps/web/src/server/lib/publishedLeagues.ts`: top flights, the big second tiers, major cups and international tournaments. Lower divisions, regional groups, youth, reserve and women's leagues and small-country competitions are not stored, trained or predicted, because their history is too thin to rate teams reliably. A domestic league also needs `MIN_LEAGUE_HISTORY` finished matches on file. To add a competition, add its provider id to the list; `npm run leagues:check -w @premierpredictz/web` compares the list with the provider (one request). The nightly clean-up deletes leftover unsettled matches of dropped competitions; settled tips stay in the track record until the two-year retention removes them.
+- **Only well-covered competitions get predictions.** The list lives in `apps/web/src/server/lib/publishedLeagues.ts`: top flights, the big second tiers, major cups and international tournaments. Lower divisions, regional groups, youth, reserve and women's leagues and small-country competitions are not stored, trained or predicted, because their history is too thin to rate teams reliably. A domestic league also needs `MIN_LEAGUE_HISTORY` finished matches on file. To add a competition, add its provider id to the list; `npm run leagues:check -w @blastpredict/web` compares the list with the provider (one request). The nightly clean-up deletes leftover unsettled matches of dropped competitions; settled tips stay in the track record until the two-year retention removes them.
 - **OTP sign-in / "Forgot password"** emails a 4-digit code. It is sent through Cloudflare Email Service. In development the code is only logged (and returned in the response when `DEV_EXPOSE_OTP=true`).
 - Google / Apple sign-in buttons from the design are shown disabled ("coming soon").
 - Blog HTML is sanitized on the server with an allowlist; uploads accept PNG/JPEG/WEBP/GIF only (checked by file signature, max 5 MB, no SVG).

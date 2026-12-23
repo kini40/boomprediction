@@ -1,5 +1,5 @@
 /**
- * Which competitions Premier Predictz publishes predictions for.
+ * Which competitions BlastPredict publishes predictions for.
  *
  * A prediction is only as good as the history behind it. Lower divisions, youth, reserve and women's leagues, regional
  * groups and small-country competitions have few results, thin statistics and no bookmaker depth, so the model cannot

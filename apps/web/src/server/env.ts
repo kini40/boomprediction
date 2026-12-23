@@ -55,14 +55,14 @@ const schema = z.object({
   // Daily AI requests (chat, reports, scanner, accumulator, risk): per Pro member, and site-wide.
   AI_DAILY_LIMIT_PRO: z.coerce.number().int().min(0).default(50),
   AI_DAILY_LIMIT_TOTAL: z.coerce.number().int().min(0).default(500),
-  AI_MODEL_VERSION: z.string().default('premierpredictz-ensemble-1'),
+  AI_MODEL_VERSION: z.string().default('blastpredict-ensemble-1'),
   // Paystack billing for Pro. All three must be set, or no card payment is offered.
   PAYSTACK_SECRET_KEY: z.string().optional(),
   PAYSTACK_PLAN_MONTHLY: z.string().optional(),
   PAYSTACK_PLAN_YEARLY: z.string().optional(),
-  MAIL_FROM: z.string().default('no-reply@premierpredictz.local'),
+  MAIL_FROM: z.string().default('no-reply@blastpredict.local'),
   // The public address, with no trailing slash. Links in emails are built from this, never from the request.
-  SITE_URL: z.string().default('https://premierpredictz.app').transform((s) => s.replace(/\/$/, '')),
+  SITE_URL: z.string().default('https://blastpredict.com').transform((s) => s.replace(/\/$/, '')),
   DEV_EXPOSE_OTP: bool.default(false),
 });
 

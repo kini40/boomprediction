@@ -43,7 +43,7 @@ export default function AdminPage() {
       <header className="px-page-margin lg:px-gutter-xl pt-gutter-xl pb-gutter-lg border-b border-dark-outline flex flex-col gap-gutter-lg">
         <div className="flex flex-col">
           <span className="font-label text-label-sm text-dark-on-surface-variant">Content &amp; Predictions Management</span>
-          <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface flex items-center gap-gutter-sm">Premier Predictz Admin Console<span className="rounded-sm bg-dark-primary-container text-dark-on-primary-container px-2 py-0.5 font-label text-label-sm">ADMIN</span></h1>
+          <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface flex items-center gap-gutter-sm">BlastPredict Admin Console<span className="rounded-sm bg-dark-primary-container text-dark-on-primary-container px-2 py-0.5 font-label text-label-sm">ADMIN</span></h1>
         </div>
         <div role="tablist" aria-label="Admin sections" className="flex gap-gutter-sm overflow-x-auto no-scrollbar">
           {TABS.map((t) => (

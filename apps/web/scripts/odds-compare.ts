@@ -16,8 +16,8 @@ import { fetchOdds } from '../src/server/services/odds';
  * still holds (about the last 7 days) the model is run exactly as it would have been before that day (ratings from earlier
  * results only), then both are judged on what happened.
  *
- *   npm run odds:compare -w @premierpredictz/web                 last 7 days (downloads odds, ~4 requests per 10 matches)
- *   npm run odds:compare -w @premierpredictz/web -- --days=3     fewer days
+ *   npm run odds:compare -w @blastpredict/web                 last 7 days (downloads odds, ~4 requests per 10 matches)
+ *   npm run odds:compare -w @blastpredict/web -- --days=3     fewer days
  *
  * Downloaded odds are cached in apps/web/.data/odds-history.json so a re-run costs nothing.
  * Caveat: the calibration curves were fitted on a held-out slice that overlaps these days, so the model side is very slightly flattered.
@@ -81,7 +81,7 @@ async function main() {
   }
 
   console.log(`\n${results.length} finished matches with odds, ${noModel} skipped (no ratings), ${rows.length} market-level comparisons\n`);
-  console.log('Accuracy of the probabilities (lower is better). "model" is the calibrated Premier Predictz probability, "market" the bookmaker consensus without margin.');
+  console.log('Accuracy of the probabilities (lower is better). "model" is the calibrated BlastPredict probability, "market" the bookmaker consensus without margin.');
   console.log('market         n   hit%  model%  market%   Brier model  Brier market   logloss model  logloss market');
   const line = (name: string, rs: Row[]) => {
     console.log(`${name.padEnd(13)} ${String(rs.length).padStart(4)}  ${f(mean(rs.map((r) => +r.won)) * 100, 1).padStart(5)}  ${f(mean(rs.map((r) => r.model)) * 100, 1).padStart(6)}  ${f(mean(rs.map((r) => r.market_p)) * 100, 1).padStart(7)}` +
@@ -113,7 +113,7 @@ async function main() {
     console.log(`${name.padEnd(14)} ${String(rs.length).padStart(6)}  ${f(mean(rs.map((r) => r.model)) * 100, 1).padStart(7)}  ${f(mean(rs.map((r) => r.market_p)) * 100, 1).padStart(7)}  ${f(mean(rs.map((r) => +r.won)) * 100, 1).padStart(7)}   ${(f(roi * 100, 1) + '%').padStart(8)}`);
   }
 
-  // The tips Premier Predictz would have published.
+  // The tips BlastPredict would have published.
   const val = (r: Row) => compareToMarket(r.model * 100, { best: r.best, implied: r.market_p * 100 });
   console.log(`\nPublished tips (${tipRows.length}): hit rate ${f(mean(tipRows.map((r) => +r.won)) * 100, 1)}%, model said ${f(mean(tipRows.map((r) => r.model)) * 100, 1)}%, market said ${f(mean(tipRows.map((r) => r.market_p)) * 100, 1)}%`);
   console.log(`  average best price ${f(mean(tipRows.map((r) => r.best)), 2)}; ROI flat-staking every tip at the best price: ${f(mean(tipRows.map((r) => (r.won ? r.best - 1 : -1))) * 100, 1)}%`);

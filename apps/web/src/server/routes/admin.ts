@@ -151,7 +151,7 @@ export default function adminRoutes(r: Router) {
       save = [
         `INSERT INTO posts (id,title,category,status,excerpt,cover_url,body_html,metrics,read_minutes,sponsor,slug,
            author_id,author_name,author_title,published_at)
-         VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,'Premier Predictz Editorial', CASE WHEN ?4 = 'published' THEN ?14 END)
+         VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,'BlastPredict Editorial', CASE WHEN ?4 = 'published' THEN ?14 END)
          RETURNING *`,
         [postId, ...fields, slug, author.id, author.name, now]];
     }

@@ -8,7 +8,7 @@ import { buildAccumulator, MAX_LEGS, type Accumulator, type When } from './accum
 import { accuracySnapshot, listMatches, type MatchDTO } from './matches';
 
 /**
- * The assistant's research tools. Each one reads Premier Predictz' own data first (matches, the model's tips, tables, cached form),
+ * The assistant's research tools. Each one reads BlastPredict' own data first (matches, the model's tips, tables, cached form),
  * and a few ask the football data provider for live detail (squad, injuries, season statistics, transfers). Results are
  * compact JSON: the assistant must quote them, never invent anything they do not contain.
  */
@@ -222,7 +222,7 @@ const EXECUTORS: Record<string, Executor> = {
   }),
 
   team_fixtures: withTeam(async (t, ctx) => {
-    if (!t.dbId) return { team: t.name, note: 'Premier Predictz does not track this team’s matches.' };
+    if (!t.dbId) return { team: t.name, note: 'BlastPredict does not track this team’s matches.' };
     const [next, last] = await Promise.all([
       listMatches({ teamId: t.dbId, status: 'upcoming,live', order: 'feed', limit: 6 }),
       listMatches({ teamId: t.dbId, status: 'ended', order: 'recent', limit: 5 }),
@@ -282,7 +282,7 @@ const EXECUTORS: Record<string, Executor> = {
         if (!('team' in a)) return a.result;
         opp = a.team.dbId;
       }
-      if (!h.team.dbId) return { note: 'Premier Predictz does not track this team’s matches.' };
+      if (!h.team.dbId) return { note: 'BlastPredict does not track this team’s matches.' };
       const next = await listMatches({ teamId: h.team.dbId, status: 'upcoming,live', order: 'feed', limit: 20 });
       m = next.items.find((x) => !opp || x.home.id === opp || x.away.id === opp);
     }
@@ -370,7 +370,7 @@ const EXECUTORS: Record<string, Executor> = {
 };
 
 export const TOOLS: Anthropic.Beta.BetaTool[] = [
-  { name: 'build_accumulator', description: 'Builds an accumulator for the user from Premier Predictz\' priced picks: one selection per match, chosen for the best chance that all of them come in. Use it whenever the user asks you to pick, build or give them an accumulator, "N odds" (combined odds to reach, target_odds) or N games (legs). The tool chooses the games and works out the combined price; you then research them (injuries, form, news) and explain each one. Call it again with exclude_match_ids to swap a game your research found a problem with. Leave `when` out unless the user named a day.',
+  { name: 'build_accumulator', description: 'Builds an accumulator for the user from BlastPredict\' priced picks: one selection per match, chosen for the best chance that all of them come in. Use it whenever the user asks you to pick, build or give them an accumulator, "N odds" (combined odds to reach, target_odds) or N games (legs). The tool chooses the games and works out the combined price; you then research them (injuries, form, news) and explain each one. Call it again with exclude_match_ids to swap a game your research found a problem with. Leave `when` out unless the user named a day.',
     input_schema: { type: 'object', properties: {
       target_odds: { type: 'number', description: 'Combined odds to reach, e.g. 5 for "give me 5 odds".' },
       legs: { type: 'integer', description: 'An exact number of selections, e.g. 4 for "pick 4 games". With target_odds too, fixes how many legs reach it.' },
@@ -381,7 +381,7 @@ export const TOOLS: Anthropic.Beta.BetaTool[] = [
       min_confidence: { type: 'integer', description: 'Lowest model confidence per selection (default 55).' },
       exclude_match_ids: { type: 'array', items: { type: 'string' }, description: 'matchId values to leave out, to swap a game.' },
     } } },
-  { name: 'team_overview', description: 'Start here for any question about a team. Returns profile (country, founded, stadium, coach), league table position, recent form, top scorers and upcoming matches with Premier Predictz tips. Use the full team name.',
+  { name: 'team_overview', description: 'Start here for any question about a team. Returns profile (country, founded, stadium, coach), league table position, recent form, top scorers and upcoming matches with BlastPredict tips. Use the full team name.',
     input_schema: { type: 'object', properties: { team: { type: 'string', description: 'Team name, e.g. "Arsenal"' } }, required: ['team'] } },
   { name: 'team_form', description: 'A team’s last 10 games in detail (opponent, score, venue, competition) with goals, clean sheets, over 2.5 and BTTS counts.',
     input_schema: { type: 'object', properties: { team: { type: 'string' } }, required: ['team'] } },
@@ -393,17 +393,17 @@ export const TOOLS: Anthropic.Beta.BetaTool[] = [
     input_schema: { type: 'object', properties: { team: { type: 'string' } }, required: ['team'] } },
   { name: 'team_transfers', description: 'Transfers in and out of the club over the last 12 months.',
     input_schema: { type: 'object', properties: { team: { type: 'string' } }, required: ['team'] } },
-  { name: 'team_fixtures', description: 'A team’s next matches and last results, with Premier Predictz’ tips and how they turned out.',
+  { name: 'team_fixtures', description: 'A team’s next matches and last results, with BlastPredict’ tips and how they turned out.',
     input_schema: { type: 'object', properties: { team: { type: 'string' } }, required: ['team'] } },
   { name: 'head_to_head', description: 'The last meetings between two teams: wins, draws, goals per match, BTTS and over 2.5 rates.',
     input_schema: { type: 'object', properties: { team_a: { type: 'string' }, team_b: { type: 'string' } }, required: ['team_a', 'team_b'] } },
   { name: 'league_info', description: 'A competition’s table, top scorers and next matches with tips (for example "Premier League", "La Liga", "Champions League").',
     input_schema: { type: 'object', properties: { league: { type: 'string' } }, required: ['league'] } },
-  { name: 'match_prediction', description: 'Premier Predictz’ full prediction for an upcoming or live match: the confidence for every market, bookmaker prices and edge, head-to-head and a preview. Give a team, or both teams, or a match id.',
+  { name: 'match_prediction', description: 'BlastPredict’ full prediction for an upcoming or live match: the confidence for every market, bookmaker prices and edge, head-to-head and a preview. Give a team, or both teams, or a match id.',
     input_schema: { type: 'object', properties: { home: { type: 'string' }, away: { type: 'string' }, match_id: { type: 'string' } } } },
   { name: 'best_picks', description: 'The strongest upcoming picks, optionally for one market (for example "over 2.5 goals", "both teams to score", "double chance") or one league, with a minimum confidence.',
     input_schema: { type: 'object', properties: { market: { type: 'string' }, league: { type: 'string' }, min_confidence: { type: 'integer' }, limit: { type: 'integer' } } } },
-  { name: 'track_record', description: 'Premier Predictz’ published accuracy: hit rate over the last 30 days, settled picks and picks waiting for results.',
+  { name: 'track_record', description: 'BlastPredict’ published accuracy: hit rate over the last 30 days, settled picks and picks waiting for results.',
     input_schema: { type: 'object', properties: {} } },
 ];
 

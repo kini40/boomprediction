@@ -50,7 +50,7 @@ export function unsupportedClaim(text: string, facts: string): string | null {
   return promise ? `a promise ("${promise[0]}")` : null;
 }
 
-const NARRATOR = `You write short assessments for Premier Predictz, a football prediction app, from the data you are given.
+const NARRATOR = `You write short assessments for BlastPredict, a football prediction app, from the data you are given.
 
 Rules:
 - Use only the facts in the message. Never add a probability, score, date, injury, line-up, price or statistic that is not there, and do not calculate new numbers.

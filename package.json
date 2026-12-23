@@ -1,21 +1,21 @@
 {
-  "name": "premierpredictz",
+  "name": "blastpredict",
   "private": true,
   "version": "0.1.0",
-  "description": "Premier Predictz - AI sports predictions: website, REST API and background jobs on Cloudflare",
+  "description": "BlastPredict - AI sports predictions: website, REST API and background jobs on Cloudflare",
   "workspaces": ["apps/*"],
   "scripts": {
-    "dev": "npm run dev -w @premierpredictz/web",
-    "db:migrate": "npm run db:migrate -w @premierpredictz/web --",
-    "seed": "npm run seed -w @premierpredictz/web --",
-    "sync": "npm run sync -w @premierpredictz/web --",
-    "test": "npm run test -w @premierpredictz/web --",
-    "typecheck": "npm run typecheck -w @premierpredictz/web",
-    "build": "npm run build -w @premierpredictz/web",
-    "deploy": "npm run cf:deploy -w @premierpredictz/web",
-    "cf:build": "npm run cf:build -w @premierpredictz/web",
-    "cf:ship": "npm run cf:ship -w @premierpredictz/web",
-    "secrets:push": "npm run secrets:push -w @premierpredictz/web --"
+    "dev": "npm run dev -w @blastpredict/web",
+    "db:migrate": "npm run db:migrate -w @blastpredict/web --",
+    "seed": "npm run seed -w @blastpredict/web --",
+    "sync": "npm run sync -w @blastpredict/web --",
+    "test": "npm run test -w @blastpredict/web --",
+    "typecheck": "npm run typecheck -w @blastpredict/web",
+    "build": "npm run build -w @blastpredict/web",
+    "deploy": "npm run cf:deploy -w @blastpredict/web",
+    "cf:build": "npm run cf:build -w @blastpredict/web",
+    "cf:ship": "npm run cf:ship -w @blastpredict/web",
+    "secrets:push": "npm run secrets:push -w @blastpredict/web --"
   },
   "engines": { "node": ">=20" }
 }

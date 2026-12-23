@@ -35,7 +35,7 @@ export const de: Dict = {
       titles: ['Fußball Tipps und Prognosen kostenlos', 'Fußball Tipps kostenlos'],
       description: 'Kostenlose Fußball Tipps und Prognosen für heute und morgen: Bundesliga, Premier League, Champions League und mehr, mit Konfidenz und öffentlicher Bilanz.',
       intro: [
-        'Premier Predictz veröffentlicht jeden Tag kostenlose Fußball Tipps für Ligen und Pokale aus aller Welt. Jeder Tipp nennt den Markt, den das Modell für das Spiel für am wahrscheinlichsten hält, etwa Spielausgang 1X2, Über/Unter-Tore, Beide Teams treffen oder Doppelte Chance, dazu eine Konfidenz in Prozent.',
+        'BlastPredict veröffentlicht jeden Tag kostenlose Fußball Tipps für Ligen und Pokale aus aller Welt. Jeder Tipp nennt den Markt, den das Modell für das Spiel für am wahrscheinlichsten hält, etwa Spielausgang 1X2, Über/Unter-Tore, Beide Teams treffen oder Doppelte Chance, dazu eine Konfidenz in Prozent.',
         'Wir versprechen keine Gewinne: Kein Tipp ist eine Gewissheit. Wir zeigen, wie das Modell arbeitet, und in der öffentlichen Bilanz auch seine Fehler.',
       ],
     },
@@ -88,7 +88,7 @@ export const de: Dict = {
     { h: 'Weniger Risiko', p: 'Kurze Kombis gewinnen viel öfter als lange, Einzelwetten noch öfter. Kein Tipp ist garantiert: Setzen Sie nur, was Sie verlieren können. Ab 18 Jahren.' },
   ],
   faq: [
-    { q: 'Sind die Tipps von Premier Predictz kostenlos?', a: 'Ja. Die Tipps des Tages, die Form der Teams, direkte Duelle und Tabellen sind kostenlos lesbar. Premier Predictz Pro ist ein freiwilliges Abo mit zusätzlichen Werkzeugen.' },
+    { q: 'Sind die Tipps von BlastPredict kostenlos?', a: 'Ja. Die Tipps des Tages, die Form der Teams, direkte Duelle und Tabellen sind kostenlos lesbar. BlastPredict Pro ist ein freiwilliges Abo mit zusätzlichen Werkzeugen.' },
     { q: 'Wie werden die Fußball Prognosen berechnet?', a: 'Ein Statistikmodell misst die erzielten und kassierten Tore jedes Teams in seiner Liga, gewichtet jüngere Spiele stärker und berücksichtigt den Heimvorteil. Mit einem Poisson-Modell und der Dixon-Coles-Korrektur ergibt sich daraus die Wahrscheinlichkeit jedes genauen Ergebnisses und damit jedes Marktes.' },
     { q: 'Welcher Tipp ist am sichersten?', a: 'Kein Tipp ist sicher. Wetten mit höherer Wahrscheinlichkeit, etwa Über 1,5 Tore oder die Doppelte Chance, gewinnen öfter, zahlen aber weniger. Die angezeigte Konfidenz ist die Wahrscheinlichkeit, die das Modell dem Ausgang gibt.' },
     { q: 'Was bedeutet Beide Teams treffen?', a: 'Beide Teams treffen (BTTS) gewinnt, wenn jede Mannschaft mindestens ein Tor erzielt, egal wie das Spiel ausgeht: 1:1, 2:1 und 3:2 gewinnen, 1:0 und 0:0 verlieren.' },

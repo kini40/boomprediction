@@ -55,7 +55,7 @@ function Articles({ items, variant, expanded, onToggle }: { items: PostListItem[
 }
 
 /**
- * Premier Predictz Insights feed. `variant="panel"` is the desktop right-rail card (under the AI Match Companion);
+ * BlastPredict Insights feed. `variant="panel"` is the desktop right-rail card (under the AI Match Companion);
  * `variant="section"` is the mobile block that sits below Top Leagues.
  */
 export function BlogFeed({ variant }: { variant: 'panel' | 'section' }) {
@@ -70,12 +70,12 @@ export function BlogFeed({ variant }: { variant: 'panel' | 'section' }) {
     : <Articles items={data.items} variant={variant} expanded={expanded} onToggle={() => setExpanded((v) => !v)} />;
 
   return (
-    <section id="blog-insights" aria-label="Premier Predictz Insights"
+    <section id="blog-insights" aria-label="BlastPredict Insights"
       className={`flex flex-col gap-gutter-md ${panel ? 'rounded-lg bg-dark-surface-container border border-dark-outline p-gutter-lg' : ''}`}>
       <div className="flex items-center justify-between gap-gutter-sm">
         <div className="flex items-center gap-gutter-sm">
           <Icon name="article" fill className="text-title-md text-dark-primary" />
-          <h2 className="font-headline text-title-md text-dark-on-surface">Premier Predictz Insights</h2>
+          <h2 className="font-headline text-title-md text-dark-on-surface">BlastPredict Insights</h2>
         </div>
         {panel && user?.role === 'admin'
           ? <Link href="/admin" className="font-label text-label-sm text-dark-primary hover:underline">Write Post</Link>

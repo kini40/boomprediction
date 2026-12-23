@@ -25,7 +25,7 @@ export async function matchCard(slug: string) {
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: BG, padding: 64, color: WHITE }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ display: 'flex', fontSize: 40, fontWeight: 700 }}>
-            <span>PREMIER&nbsp;</span><span style={{ color: RED_BRAND }}>PREDICTZ</span>
+            <span>BLAST</span><span style={{ color: RED_BRAND }}>PREDICT</span>
           </div>
           <div style={{ display: 'flex', fontSize: 28, color: MUTED }}>{m ? m.league.name : 'Football predictions'}</div>
         </div>

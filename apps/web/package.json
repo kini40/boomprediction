@@ -1,5 +1,5 @@
 {
-  "name": "@premierpredictz/web",
+  "name": "@blastpredict/web",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -8,8 +8,8 @@
     "start": "next start -p 3000",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.worker.json",
     "test": "vitest run",
-    "db:migrate": "wrangler d1 migrations apply premierpredictz --local",
-    "db:migrate:remote": "wrangler d1 migrations apply premierpredictz --remote",
+    "db:migrate": "wrangler d1 migrations apply blastpredict --local",
+    "db:migrate:remote": "wrangler d1 migrations apply blastpredict --remote",
     "seed": "tsx scripts/seed.ts",
     "db:from-postgres": "tsx scripts/pg-to-d1.ts",
     "db:export": "tsx scripts/export-data.ts",
@@ -22,7 +22,7 @@
     "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "cf:upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
     "cf:build": "opennextjs-cloudflare build",
-    "cf:ship": "wrangler d1 migrations apply premierpredictz --remote && opennextjs-cloudflare deploy"
+    "cf:ship": "wrangler d1 migrations apply blastpredict --remote && opennextjs-cloudflare deploy"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261208.1",

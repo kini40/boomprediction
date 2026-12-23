@@ -47,7 +47,7 @@ function downloadCsv(rows: ScanRow[]) {
   const url = URL.createObjectURL(new Blob([[head, ...body].map((l) => l.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
   const a = document.createElement('a');
   a.href = url;
-  a.download = `premierpredictz-scan-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.download = `blastpredict-scan-${new Date().toISOString().slice(0, 10)}.csv`;
   a.click();
   URL.revokeObjectURL(url);
 }

@@ -260,9 +260,9 @@ async function main() {
   // users --------------------------------------------------------------
   const pw = (v: string) => bcrypt.hash(v, config.BCRYPT_ROUNDS);
   const demo = [
-    { name: 'Admin', email: 'admin@premierpredictz.test', password: 'AdminPass123!', role: 'admin', pro: false },
-    { name: 'Wade Warren', email: 'wade@premierpredictz.test', password: 'ProUser123!', role: 'user', pro: true },
-    { name: 'Elena Rostova', email: 'elena@premierpredictz.test', password: 'FreeUser123!', role: 'user', pro: false },
+    { name: 'Admin', email: 'admin@blastpredict.test', password: 'AdminPass123!', role: 'admin', pro: false },
+    { name: 'Wade Warren', email: 'wade@blastpredict.test', password: 'ProUser123!', role: 'user', pro: true },
+    { name: 'Elena Rostova', email: 'elena@blastpredict.test', password: 'FreeUser123!', role: 'user', pro: false },
   ];
   const userIds: string[] = [];
   for (const u of demo) {
@@ -304,7 +304,7 @@ async function main() {
 <blockquote>When both sides maintain a defensive line above 44 meters, our Monte Carlo model projects a 78% probability for Over 2.5 Goals.</blockquote>
 <h2>AI Simulation &amp; Shot Zone Map</h2>
 <p>Across 10,000 simulated match states, wide half-space overloads generate 2.14 combined expected goals before the 75th minute, reinforcing Over 2.5 Goals as the highest-EV market.</p>
-<figure><img src="${xg}" alt="Premier Predictz AI expected goals zone probability map"><figcaption>Fig 1. Half-space expected goals (xG) density across 10,000 Monte Carlo simulations.</figcaption></figure>` },
+<figure><img src="${xg}" alt="BlastPredict AI expected goals zone probability map"><figcaption>Fig 1. Half-space expected goals (xG) density across 10,000 Monte Carlo simulations.</figcaption></figure>` },
     { title: 'How Our xG Model Calibrates Double Chance Picks', category: 'AI Model Insights', status: 'published', cover: c2, ago: 26 * HOUR,
       metrics: [], related: ['city-madrid'],
       body: `<p>Double chance markets (1X and X2) look safe, but a pick is only worth publishing when the model's probability is well calibrated.</p>
@@ -327,7 +327,7 @@ async function main() {
     const r = await sql(
       `INSERT INTO posts (slug, title, category, status, excerpt, cover_url, body_html, metrics, read_minutes,
          author_id, author_name, author_title, published_at)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'Marcus Vance','Lead Tactical Analyst · Premier Predictz AI', $11) RETURNING id`,
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'Marcus Vance','Lead Tactical Analyst · BlastPredict AI', $11) RETURNING id`,
       [slug, p.title, p.category, p.status, makeExcerpt(html), p.cover, html, JSON.stringify(p.metrics),
         Math.max(readMinutes(html), p.status === 'published' ? 4 : 1), userIds[0], p.status === 'published' ? at(-p.ago) : null]);
     for (const [i, k] of p.related.entries()) {

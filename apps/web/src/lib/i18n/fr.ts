@@ -35,7 +35,7 @@ export const fr: Dict = {
       titles: ['Pronostic Foot Gratuit avec Statistiques', 'Pronostic Foot Gratuit'],
       description: 'Pronostic foot gratuit pour aujourd’hui et demain : Ligue 1, Premier League, Ligue des champions et plus, avec indice de confiance et historique public.',
       intro: [
-        'Premier Predictz publie chaque jour des pronostics foot gratuits pour les championnats et coupes du monde entier. Chaque pronostic indique le marché que le modèle juge le plus probable pour le match, comme le résultat 1N2, plus ou moins de buts, les deux équipes marquent ou la double chance, avec un indice de confiance.',
+        'BlastPredict publie chaque jour des pronostics foot gratuits pour les championnats et coupes du monde entier. Chaque pronostic indique le marché que le modèle juge le plus probable pour le match, comme le résultat 1N2, plus ou moins de buts, les deux équipes marquent ou la double chance, avec un indice de confiance.',
         'Nous ne promettons aucun gain : aucun pronostic n’est une certitude. Nous montrons comment le modèle travaille et, dans l’historique public, ses erreurs aussi.',
       ],
     },
@@ -88,7 +88,7 @@ export const fr: Dict = {
     { h: 'Moins de risque', p: 'Les combinés courts gagnent beaucoup plus souvent que les longs, et les paris simples plus souvent encore. Aucun pronostic n’est garanti : ne jouez que ce que vous pouvez perdre. Réservé aux personnes majeures.' },
   ],
   faq: [
-    { q: 'Les pronostics de Premier Predictz sont-ils gratuits ?', a: 'Oui. Les pronostics du jour, la forme des équipes, les confrontations directes et les classements sont gratuits. Premier Predictz Pro est un abonnement facultatif avec des outils en plus.' },
+    { q: 'Les pronostics de BlastPredict sont-ils gratuits ?', a: 'Oui. Les pronostics du jour, la forme des équipes, les confrontations directes et les classements sont gratuits. BlastPredict Pro est un abonnement facultatif avec des outils en plus.' },
     { q: 'Comment sont calculés les pronostics foot ?', a: 'Un modèle statistique mesure les buts marqués et encaissés par chaque équipe dans son championnat, donne plus de poids aux matchs récents et ajoute l’avantage du terrain. Avec un modèle de Poisson et la correction de Dixon-Coles, il en déduit la probabilité de chaque score exact puis de chaque marché.' },
     { q: 'Quel est le pronostic foot le plus sûr ?', a: 'Aucun pronostic n’est sûr. Les paris les plus probables, comme plus de 1,5 but ou la double chance, gagnent plus souvent mais rapportent moins. L’indice de confiance affiché est la probabilité que le modèle attribue au résultat.' },
     { q: 'Que signifie « les deux équipes marquent » ?', a: 'Les deux équipes marquent (BTTS) gagne si chaque équipe inscrit au moins un but, quel que soit le résultat : 1-1, 2-1 et 3-2 gagnent, 1-0 et 0-0 perdent.' },

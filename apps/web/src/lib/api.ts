@@ -2,7 +2,7 @@ import type { AuthResponse } from './types';
 
 // The API is part of this site, so every address is relative.
 const BASE = '/api/v1';
-const STORE = 'premierpredictz.session.v1';
+const STORE = 'blastpredict.session.v1';
 
 export class ApiError extends Error {
   constructor(public status: number, public code: string, message: string, public details?: unknown) {
@@ -70,7 +70,7 @@ export async function api<T = unknown>(path: string, opts: RequestOpts = {}): Pr
   };
   let res: Response;
   try { res = await doFetch(); } catch {
-    throw new ApiError(0, 'NETWORK', 'Cannot reach the Premier Predictz server. Check your connection and try again.');
+    throw new ApiError(0, 'NETWORK', 'Cannot reach the BlastPredict server. Check your connection and try again.');
   }
   if (res.status === 401 && opts.auth !== false && load() && (await refresh())) res = await doFetch();
   if (res.status === 204) return undefined as T;

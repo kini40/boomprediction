@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-/** ADMIN_EMAIL=... ADMIN_PASSWORD=... npm run admin:create -w @premierpredictz/web [-- --remote] */
+/** ADMIN_EMAIL=... ADMIN_PASSWORD=... npm run admin:create -w @blastpredict/web [-- --remote] */
 import { config } from '../src/server/env';
 import { run as execute } from '../src/server/db';
 import { run } from './run';

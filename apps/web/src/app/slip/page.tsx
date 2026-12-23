@@ -124,7 +124,7 @@ function Builder({ onSaved }: { onSaved: () => void }) {
               <input type="number" min={0} step="0.01" value={draft.stake} onChange={(e) => setDraft((d) => ({ ...d, stake: e.target.value }))} className={FIELD} />
             </label>
             <Figures q={quote.data} />
-            <p className="font-label text-label-sm text-dark-on-surface-variant">For analysis only. Premier Predictz does not take bets or money, and no estimate is a guarantee.</p>
+            <p className="font-label text-label-sm text-dark-on-surface-variant">For analysis only. BlastPredict does not take bets or money, and no estimate is a guarantee.</p>
           </div>
 
           {user ? (

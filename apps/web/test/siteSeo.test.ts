@@ -29,7 +29,7 @@ describe('page titles', () => {
 
   it('call both teams to score by the name people use for it', () => {
     const btts = MARKET_PAGES.find((m) => m.slug === 'both-teams-to-score-predictions')!;
-    expect(marketTitle(btts)).toBe('BTTS Tips & Predictions Today');
+    expect(marketTitle(btts)).toBe('BTTS Tips & Both Teams to Score Predictions');
     expect(marketTitle(MARKET_PAGES.find((m) => m.slug === 'over-2-5-goals-predictions')!)).toBe('Over 2.5 Goals Predictions & Tips Today');
   });
 

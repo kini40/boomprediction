@@ -1,8 +1,8 @@
 /**
  * One-off: copies the old PostgreSQL database and uploaded images into D1 and R2.
  *
- *   npm run db:from-postgres -w @premierpredictz/web               into the local database
- *   npm run db:from-postgres -w @premierpredictz/web -- --remote   into the database on Cloudflare
+ *   npm run db:from-postgres -w @blastpredict/web               into the local database
+ *   npm run db:from-postgres -w @blastpredict/web -- --remote   into the database on Cloudflare
  *
  * PostgreSQL is only read. The D1 tables are emptied first. Apply the schema before running it (`npm run db:migrate`).
  * Settings: DATABASE_URL (old database), OLD_UPLOADS (old uploads folder).

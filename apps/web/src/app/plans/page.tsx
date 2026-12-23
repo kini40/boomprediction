@@ -62,10 +62,10 @@ export default function PlansPage() {
 
   return (
     <AppShell>
-      <PageHeader title="Premier Predictz" back={user ? '/settings' : '/'} />
+      <PageHeader title="BlastPredict" back={user ? '/settings' : '/'} />
       <main className="px-page-margin lg:px-gutter-xl lg:max-w-xl flex flex-col gap-gutter-xl pb-gutter-xl">
         <div className="text-center flex flex-col gap-gutter-xs">
-          <h2 className="font-headline text-title-md text-dark-on-surface">Premier Predictz AI Premium</h2>
+          <h2 className="font-headline text-title-md text-dark-on-surface">BlastPredict AI Premium</h2>
           <p className="font-body text-body-sm text-dark-on-surface-variant">Side-by-side plans with nothing hidden.</p>
         </div>
 

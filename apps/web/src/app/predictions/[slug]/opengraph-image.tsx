@@ -1,6 +1,6 @@
 import { CARD_SIZE, matchCard } from '@/lib/matchCard';
 
-export const alt = 'Football match prediction on Premier Predictz';
+export const alt = 'Football match prediction on BlastPredict';
 export const size = CARD_SIZE;
 export const contentType = 'image/png';
 

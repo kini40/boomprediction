@@ -24,7 +24,7 @@ export function HistoryView({ breakdown }: { breakdown?: ReactNode }) {
     <AppShell>
       <header className="px-page-margin lg:px-gutter-xl pt-gutter-xl pb-gutter-md flex flex-col">
         <span className="font-label text-label-sm text-dark-on-surface-variant">Track Record</span>
-        <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface tracking-tight">Premier Predictz History</h1>
+        <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface tracking-tight">BlastPredict History</h1>
       </header>
       <main className="px-page-margin lg:px-gutter-xl lg:max-w-4xl flex flex-col gap-gutter-lg pb-gutter-xl">
         <section aria-label="AI accuracy summary" className="grid grid-cols-2 gap-gutter-md">

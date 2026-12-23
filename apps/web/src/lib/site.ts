@@ -6,7 +6,7 @@ export const fitTitle = (...variants: string[]) =>
   variants.find((t) => t.length + 3 + SITE.name.length <= TITLE_LIMIT) ?? variants[variants.length - 1];
 
 export const SITE = {
-  name: 'Premier Predictz',
+  name: 'BlastPredict',
   /** Public address of the website, no trailing slash (used for canonical links, the sitemap and structured data). */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, ''),
   tagline: 'Matchday Predictions Built on Data',
@@ -133,7 +133,7 @@ export const DAY_PAGES: DayPage[] = WEEKDAYS.map((name, weekday) => ({ slug: `${
 export const DAYS_MON_FIRST: DayPage[] = [1, 2, 3, 4, 5, 6, 0].map((w) => DAY_PAGES[w]);
 
 export const LEGAL_PAGES = [
-  { slug: 'about', title: 'About Premier Predictz' },
+  { slug: 'about', title: 'About BlastPredict' },
   { slug: 'disclaimer', title: 'Disclaimer' },
   { slug: 'terms', title: 'Terms & Conditions' },
   { slug: 'privacy', title: 'Privacy Policy' },

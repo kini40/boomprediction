@@ -1,4 +1,4 @@
-# Premier Predictz architecture map
+# BlastPredict architecture map
 
 Derived from the exported Stitch design (`probet_design_system.md` + 12 screens). The export did not include
 `tailwind.config.js`, `components/` or `images/`; the Tailwind theme is inlined in every screen and matches the
@@ -45,7 +45,7 @@ What a Pro plan adds is listed in `src/server/lib/entitlements.ts`, which also f
 
 One Cloudflare Worker (`apps/web/worker.ts`) serves the Next.js site and the API, and handles the cron trigger.
 API routes are in `src/server/routes` behind one Next.js catch-all (`src/app/api/v1/[...path]`); public pages call the
-same code directly. Long jobs run as the `premierpredictz-sync` Workflow, one step per phase. A lock in `job_state` keeps two
+same code directly. Long jobs run as the `blastpredict-sync` Workflow, one step per phase. A lock in `job_state` keeps two
 jobs from overlapping. D1 allows 1,000 queries per run, so the sync writes in bulk (`json_each`) rather than row by row.
 
 Before the football job, each cron run settles slips and creates notifications (`services/notifications.ts`). These need

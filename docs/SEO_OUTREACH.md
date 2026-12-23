@@ -1,4 +1,4 @@
-# Getting links to Premier Predictz
+# Getting links to BlastPredict
 
 Google ranks pages largely on who links to them. Competitive terms (for example "pronostic foot", difficulty 94) will not move on content alone. This is the work that has to be done by a person: send these, post these, and note what comes back.
 
@@ -32,7 +32,7 @@ Create these with the same name, logo and description, and link to the site from
 >
 > Hi <name>,
 >
-> I read your piece on <their article> and thought you might find this interesting: Premier Predictz rates every match with a Poisson goals model (with the Dixon-Coles correction) and publishes every tip it has ever made, wins and losses, by market and league: https://premierpredictz.app/history
+> I read your piece on <their article> and thought you might find this interesting: BlastPredict rates every match with a Poisson goals model (with the Dixon-Coles correction) and publishes every tip it has ever made, wins and losses, by market and league: https://blastpredict.com/history
 >
 > If it is useful for a future piece, I am happy to share how the confidence figures are calibrated and how often each market has actually landed.
 >
@@ -45,7 +45,7 @@ Create these with the same name, logo and description, and link to the site from
 >
 > Buongiorno <name>,
 >
-> abbiamo creato una sezione in italiano con pronostici calcio basati su un modello statistico, con storico pubblico di tutti i risultati: https://premierpredictz.app/it
+> abbiamo creato una sezione in italiano con pronostici calcio basati su un modello statistico, con storico pubblico di tutti i risultati: https://blastpredict.com/it
 >
 > Se volete citarla in un articolo o in una pagina di risorse, ne saremmo felici. Posso anche scrivere un contributo originale per il vostro sito.
 >
@@ -58,7 +58,7 @@ Create these with the same name, logo and description, and link to the site from
 >
 > Hi <name>,
 >
-> Your list of football prediction sites is a useful resource. Premier Predictz might fit: free daily tips across 30+ leagues, a confidence figure on each, and a public record of every result: https://premierpredictz.app
+> Your list of football prediction sites is a useful resource. BlastPredict might fit: free daily tips across 30+ leagues, a confidence figure on each, and a public record of every result: https://blastpredict.com
 >
 > Happy to answer any questions for a write-up.
 >

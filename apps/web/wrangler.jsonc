@@ -1,46 +1,47 @@
 {
-  // Premier Predictz on Cloudflare: website, API and background jobs in one Worker (built with @opennextjs/cloudflare).
+  // BlastPredict on Cloudflare: website, API and background jobs in one Worker (built with @opennextjs/cloudflare).
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "premierpredictz-web",
+  "name": "blastpredict-web",
   "main": "worker.ts",
   "compatibility_date": "2025-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
-  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "premierpredictz-web" }],
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "blastpredict-web" }],
   "observability": { "enabled": true },
 
-  // Custom domain: once Premier Predictz has a domain in this Cloudflare account, add it here, for example
-  //   "routes": [{ "pattern": "premierpredictz.app", "custom_domain": true }, { "pattern": "www.premierpredictz.app", "custom_domain": true }],
-  // and set SITE_URL and MAIL_FROM below to match. Until then the Worker answers on its workers.dev address.
+  // Custom domain: once blastpredict.com is a zone in this Cloudflare account, uncomment this so a deploy attaches it:
+  //   "routes": [{ "pattern": "blastpredict.com", "custom_domain": true }, { "pattern": "www.blastpredict.com", "custom_domain": true }],
+  // While SITE_URL below names blastpredict.com, the workers.dev address forwards pages there, so only deploy
+  // before the domain is attached with SITE_URL set to the workers.dev address.
   // The nightly retrain and the big syncs need more than the default 30 seconds of CPU time (Workers Paid).
   "limits": { "cpu_ms": 300000 },
 
   // The database. Create it once, put the id it prints below, then apply the schema:
-  //   npx wrangler d1 create premierpredictz
+  //   npx wrangler d1 create blastpredict
   //   npm run db:migrate:remote
   // "preview_database_id" only names the local copy, so it stays the same when you fill in the real id.
   "d1_databases": [
-    { "binding": "DB", "database_name": "premierpredictz", "database_id": "REPLACE_WITH_D1_DATABASE_ID",
-      "preview_database_id": "premierpredictz-local", "migrations_dir": "migrations" }
+    { "binding": "DB", "database_name": "blastpredict", "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "preview_database_id": "blastpredict-local", "migrations_dir": "migrations" }
   ],
 
-  // Create once:  npx wrangler r2 bucket create premierpredictz-next-cache
-  //               npx wrangler r2 bucket create premierpredictz-media
+  // Create once:  npx wrangler r2 bucket create blastpredict-next-cache
+  //               npx wrangler r2 bucket create blastpredict-media
   "r2_buckets": [
-    { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "premierpredictz-next-cache" },
-    { "binding": "MEDIA", "bucket_name": "premierpredictz-media" }
+    { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "blastpredict-next-cache" },
+    { "binding": "MEDIA", "bucket_name": "blastpredict-media" }
   ],
 
   // Live scores every two minutes; the same tick starts the 6-hourly full sync and the nightly retrain.
   "triggers": { "crons": ["*/2 * * * *"] },
-  "workflows": [{ "name": "premierpredictz-sync", "binding": "SYNC_WORKFLOW", "class_name": "SyncWorkflow" }],
+  "workflows": [{ "name": "blastpredict-sync", "binding": "SYNC_WORKFLOW", "class_name": "SyncWorkflow" }],
 
   // Settings that are not secret. Secrets go in with `npx wrangler secret put NAME`.
   // MAIL_FROM must be an address on a domain onboarded in Email Service.
-  // PAYSTACK_PLAN_*: the Premier Predictz plan codes (PLN_...) from Paystack. Card payments stay off until they and the PAYSTACK_SECRET_KEY secret are set.
+  // PAYSTACK_PLAN_*: the BlastPredict plan codes (PLN_...) from Paystack. Card payments stay off until they and the PAYSTACK_SECRET_KEY secret are set.
   "vars": {
-    "MAIL_FROM": "no-reply@premierpredictz.app",
-    "SITE_URL": "https://premierpredictz.app",
+    "MAIL_FROM": "no-reply@blastpredict.com",
+    "SITE_URL": "https://blastpredict.com",
     "PAYSTACK_PLAN_MONTHLY": "",
     "PAYSTACK_PLAN_YEARLY": ""
   },

@@ -10,7 +10,7 @@ export interface Draft {
   editing: { id: string; name: string } | null;
 }
 
-const KEY = 'premierpredictz.slip.v1';
+const KEY = 'blastpredict.slip.v1';
 const EMPTY: Draft = { picks: [], stake: '', editing: null };
 const listeners = new Set<() => void>();
 let draft: Draft | null = null;

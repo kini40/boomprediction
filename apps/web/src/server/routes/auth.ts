@@ -69,7 +69,7 @@ export default function authRoutes(r: Router) {
   r.post('/auth/login', async ({ req, body: input }) => {
     const body = loginBody.parse(input);
     const row = await queryOne<UserRow & { password_hash: string }>('SELECT * FROM users WHERE lower(email) = ?', [body.email]);
-    dummyHash ??= await bcrypt.hash('premierpredictz-timing-equalizer', config.BCRYPT_ROUNDS);
+    dummyHash ??= await bcrypt.hash('blastpredict-timing-equalizer', config.BCRYPT_ROUNDS);
     const ok = await bcrypt.compare(body.password, row?.password_hash ?? dummyHash);
     if (!row || !ok) throw unauthorized('Incorrect email or password', 'INVALID_CREDENTIALS');
     await run('UPDATE users SET last_login_at = ? WHERE id = ?', [iso(), row.id]);

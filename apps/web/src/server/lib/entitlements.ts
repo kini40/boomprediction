@@ -28,7 +28,7 @@ export async function canUse(user: { id: string } | undefined, _feature: Feature
 }
 
 export async function assertPro(user: { id: string } | undefined, feature: Feature): Promise<void> {
-  if (!(await canUse(user, feature))) throw new AppError(403, 'PRO_REQUIRED', `An active Premier Predictz Pro plan is required for this: ${PRO_ONLY[feature]}`);
+  if (!(await canUse(user, feature))) throw new AppError(403, 'PRO_REQUIRED', `An active BlastPredict Pro plan is required for this: ${PRO_ONLY[feature]}`);
 }
 
 /** Route guard: signed in and allowed to use `feature`. */

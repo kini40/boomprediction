@@ -1,6 +1,6 @@
 // Only what the tests need: an in-memory D1 database and R2 bucket.
 {
-  "name": "premierpredictz-test",
+  "name": "blastpredict-test",
   "compatibility_date": "2025-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "d1_databases": [{ "binding": "DB", "database_name": "test", "database_id": "test" }],

@@ -63,7 +63,7 @@ export default function SavedPage() {
   const { data, error, mutate } = useSWR<Dashboard>('/me/dashboard', fetcher);
   return (
     <AppShell requireAuth>
-      <PageHeader title="My Premier Predictz" back="/" />
+      <PageHeader title="My BlastPredict" back="/" />
       <main className="px-page-margin lg:px-gutter-xl lg:max-w-4xl flex flex-col gap-gutter-xl pb-gutter-xl">
         <nav aria-label="Saved items" className="flex flex-wrap gap-gutter-sm">
           <LinkButton href="/slip?tab=saved" variant="secondary" size="sm">My slips</LinkButton>
