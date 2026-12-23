@@ -9,10 +9,8 @@
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "blastpredict-web" }],
   "observability": { "enabled": true },
 
-  // Custom domain: once blastpredict.com is a zone in this Cloudflare account, uncomment this so a deploy attaches it:
-  //   "routes": [{ "pattern": "blastpredict.com", "custom_domain": true }, { "pattern": "www.blastpredict.com", "custom_domain": true }],
-  // While SITE_URL below names blastpredict.com, the workers.dev address forwards pages there, so only deploy
-  // before the domain is attached with SITE_URL set to the workers.dev address.
+  // Custom domain: a deploy attaches these to the Worker. www and the workers.dev address forward pages to SITE_URL.
+  "routes": [{ "pattern": "blastpredict.com", "custom_domain": true }, { "pattern": "www.blastpredict.com", "custom_domain": true }],
   // The nightly retrain and the big syncs need more than the default 30 seconds of CPU time (Workers Paid).
   "limits": { "cpu_ms": 300000 },
 
@@ -21,7 +19,7 @@
   //   npm run db:migrate:remote
   // "preview_database_id" only names the local copy, so it stays the same when you fill in the real id.
   "d1_databases": [
-    { "binding": "DB", "database_name": "blastpredict", "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+    { "binding": "DB", "database_name": "blastpredict", "database_id": "8ca53a7c-113c-401c-97ea-195bcfb80ac4",
       "preview_database_id": "blastpredict-local", "migrations_dir": "migrations" }
   ],
 
